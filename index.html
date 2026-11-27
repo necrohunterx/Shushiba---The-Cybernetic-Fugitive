@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en" class="scanlines-on">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="d_cg85_vqO_MkE-qigON23yeqfOi7wIpBr4d7mdhV6U" />
+    <title>Shushiba: The Cybernetic Fugitive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Ambient Cybernetic Grid & Scanlines -->
+    <div class="cyber-bg-grid" aria-hidden="true"></div>
+    <div class="cyber-scanlines" aria-hidden="true"></div>
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <div id="home-view">
+        <div class="hud-frame">
+            <!-- Top Navigation Bar -->
+            <header class="hud-topbar">
+                <div class="brand-block">
+                    <h1 class="main-logo">SHUSHIBA:</h1>
+                    <div class="sub-logo">THE CYBERNETIC FUGITIVE</div>
+                    <div class="author-tag">Author : Sri Charan</div>
+                </div>
+
+                <nav class="top-links" aria-label="Primary Navigation">
+                    <a href="#home-view" class="nav-link active" onclick="goHome(event)">Home</a>
+                    <a href="#volumes-section" class="nav-link">Volumes</a>
+                    <a href="#dossier-section" class="nav-link">Dossier</a>
+                    <button type="button" class="cyber-btn top-cta" id="resume-cta" onclick="resumeReading()">
+                        <span>READ NOW</span>
+                    </button>
+                </nav>
+            </header>
+
+            <!-- Telemetry Sub-Bar -->
+            <div class="telemetry-strip">
+                <div class="tele-item"><span class="status-led"></span> SYSTEM STABILITY : <strong>98%</strong></div>
+                <div class="tele-item">ARCHIVE : <strong>5 VOLUMES (20 CHAPTERS)</strong></div>
+                <div class="tele-item" id="bookmark-status">LAST SESSION : <strong>READY</strong></div>
+            </div>
+
+            <!-- Main Story Hero & Introduction -->
+            <main class="home-main">
+                <h2 class="section-headline">Cybernetic Story: 5 Volumes (20 Chapters)</h2>
+
+                <section id="dossier-section" class="hero-dossier">
+                    <!-- Custom Cybernetic Operative SVG Emblem -->
+                    <div class="operative-viewport">
+                        <div class="viewport-scan"></div>
+                        <svg class="cyber-shiba-svg" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cybernetic Fugitive R-043 Visual">
+                            <defs>
+                                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45"/>
+                                    <stop offset="100%" stop-color="#050b10" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="armorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#132a36"/>
+                                    <stop offset="100%" stop-color="#08131a"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="260" height="200" fill="#060e14"/>
+                            <circle cx="130" cy="100" r="85" fill="url(#coreGlow)"/>
+                            <!-- HUD Reticle Rings -->
+                            <circle cx="130" cy="100" r="72" fill="none" stroke="#00f0ff" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="6 4"/>
+                            <circle cx="130" cy="100" r="56" fill="none" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="1.2"/>
+                            <!-- Cybernetic Hood & Shoulders -->
+                            <path d="M55 190 C62 148, 88 136, 130 136 C172 136, 198 148, 205 190 Z" fill="url(#armorGrad)" stroke="#00f0ff" stroke-width="1.6"/>
+                            <path d="M88 145 L130 168 L172 145" fill="none" stroke="#00f0ff" stroke-width="1.4" stroke-opacity="0.8"/>
+                            <!-- Cybernetic Wolf/Shiba Helmet Silhouette -->
+                            <polygon points="88,78 76,34 110,60" fill="#0d202b" stroke="#00f0ff" stroke-width="1.6"/>
+                            <polygon points="172,78 184,34 150,60" fill="#0d202b" stroke="#00f0ff" stroke-width="1.6"/>
+                            <path d="M84 76 L130 54 L176 76 L168 124 L130 142 L92 124 Z" fill="url(#armorGrad)" stroke="#00f0ff" stroke-width="1.8"/>
+                            <!-- Glowing Cybernetic Visor & Neural Lines -->
+                            <polygon points="94,88 124,95 120,104 96,98" fill="#00f0ff"/>
+                            <polygon points="166,88 136,95 140,104 164,98" fill="#00f0ff"/>
+                            <path d="M130 62 L130 134 M104 114 L122 122 M156 114 L138 122" stroke="#00f0ff" stroke-width="1.2" stroke-opacity="0.75"/>
+                            <!-- HUD Tag -->
+                            <text x="14" y="20" fill="#00f0ff" font-family="Share Tech Mono, monospace" font-size="10" opacity="0.85">UNIT // R-043</text>
+                            <text x="184" y="20" fill="#00f0ff" font-family="Share Tech Mono, monospace" font-size="10" opacity="0.85">AI: ACTIVE</text>
+                            <text x="14" y="190" fill="#00f0ff" font-family="Share Tech Mono, monospace" font-size="10" opacity="0.75">PROJECT REVENANT</text>
+                        </svg>
+                    </div>
+
+                    <!-- Introduction Frame -->
+                    <div class="intro-hud-box" id="main-content">
+                        <div class="intro-header">
+                            <span class="intro-title">Introduction</span>
+                            <span class="hud-chip" title="Encrypted Dossier">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+                            </span>
+                        </div>
+                        <p class="intro-text">
+                            In a world where technology blurs the line between man and machine, one cybernetic fugitive fights for control over his own mind. 
+                            Once an ordinary college student, Shiba was resurrected by a secret organization, transformed into a living weapon with AI-enhanced abilities. 
+                            But when his artificial intelligence begins to take control, Shiba finds himself hunted by mercenaries, law enforcement, and his own past. 
+                            Can he escape the system that created him, or will he become the monster they designed him to be?
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Search & Filter Bar -->
+                <section id="volumes-section" class="volumes-archive">
+                    <div class="search-header">
+                        <label for="search" class="search-label">Search / Filter Archives</label>
+                        <div class="search-input-wrap">
+                            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="search" class="cyber-search" placeholder="Search Volume or Chapter (e.g., 1, Vyre, Escape, Overdrive)..." onkeyup="searchVolume()">
+                            <button type="button" class="clear-search-btn" id="clear-search" onclick="clearSearch()" aria-label="Clear search">×</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-tabs" role="tablist" aria-label="Quick Volume Filter">
+                        <button type="button" class="filter-tab active" onclick="filterByTab('all', this)">ALL VOLUMES</button>
+                        <button type="button" class="filter-tab" onclick="filterByTab('1', this)">VOL 1</button>
+                        <button type="button" class="filter-tab" onclick="filterByTab('2', this)">VOL 2</button>
+                        <button type="button" class="filter-tab" onclick="filterByTab('3', this)">VOL 3</button>
+                        <button type="button" class="filter-tab" onclick="filterByTab('4', this)">VOL 4</button>
+                        <button type="button" class="filter-tab" onclick="filterByTab('5', this)">VOL 5</button>
+                    </div>
+
+                    <!-- Volume Cards Grid -->
+                    <div class="volumes-grid" id="volumes-grid">
+                <article class="hud-volume-card" data-volume="1" data-keywords="volume 1 chapter 1: the experiment chapter 2: awakening chapter 3: the escape chapter 4: the bounty origin // r-043 a fatal collision. a secret lab. an ai that refuses to stay silent.">
+                    <div class="card-corner-tl"></div>
+                    <div class="card-corner-br"></div>
+                    <div class="vol-card-top">
+                        <span class="vol-badge">CH 1–4</span>
+                        <span class="vol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
+                    </div>
+                    <h3 class="vol-title">VOLUME 1</h3>
+                    <div class="vol-subtitle">ORIGIN // R-043</div>
+                    <p class="vol-tagline">A fatal collision. A secret lab. An AI that refuses to stay silent.</p>
+                    <div class="vol-meta-row">
+                        <span class="vol-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            ~5 mins read
+                        </span>
+                        <span class="vol-chapters-count">4 Chapters</span>
+                    </div>
+                    <div class="vol-ch-list" title="The Experiment • Awakening • The Escape • The Bounty">The Experiment • Awakening • The Escape • The Bounty</div>
+                    <button class="cyber-btn primary-btn" onclick="loadVolume('volume1')">
+                        <span>READ NOW</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </article>
+                <article class="hud-volume-card" data-volume="2" data-keywords="volume 2 chapter 5: the hunter chapter 6: the capture chapter 7: the evolution chapter 8: the watchers hunted // kane & the lab viktor kane closes in underground—and the creators reclaim their weapon.">
+                    <div class="card-corner-tl"></div>
+                    <div class="card-corner-br"></div>
+                    <div class="vol-card-top">
+                        <span class="vol-badge">CH 5–8</span>
+                        <span class="vol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></span>
+                    </div>
+                    <h3 class="vol-title">VOLUME 2</h3>
+                    <div class="vol-subtitle">HUNTED // KANE & THE LAB</div>
+                    <p class="vol-tagline">Viktor Kane closes in underground—and the creators reclaim their weapon.</p>
+                    <div class="vol-meta-row">
+                        <span class="vol-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            ~12 mins read
+                        </span>
+                        <span class="vol-chapters-count">4 Chapters</span>
+                    </div>
+                    <div class="vol-ch-list" title="The Hunter • The Capture • The Evolution • The Watchers">The Hunter • The Capture • The Evolution • The Watchers</div>
+                    <button class="cyber-btn primary-btn" onclick="loadVolume('volume2')">
+                        <span>READ NOW</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </article>
+                <article class="hud-volume-card" data-volume="3" data-keywords="volume 3 chapter 9: the other one chapter 10: the warning chapter 11: the ghost in the code chapter 12: fractured paths anomaly // r-000 vyre the first experiment wakes up, and shiba uncovers project revenant.">
+                    <div class="card-corner-tl"></div>
+                    <div class="card-corner-br"></div>
+                    <div class="vol-card-top">
+                        <span class="vol-badge">CH 9–12</span>
+                        <span class="vol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/><path d="M12 8v4M12 16h.01"/></svg></span>
+                    </div>
+                    <h3 class="vol-title">VOLUME 3</h3>
+                    <div class="vol-subtitle">ANOMALY // R-000 VYRE</div>
+                    <p class="vol-tagline">The first experiment wakes up, and Shiba uncovers Project Revenant.</p>
+                    <div class="vol-meta-row">
+                        <span class="vol-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            ~12 mins read
+                        </span>
+                        <span class="vol-chapters-count">4 Chapters</span>
+                    </div>
+                    <div class="vol-ch-list" title="The Other One • The Warning • The Ghost in the Code • Fractured Paths">The Other One • The Warning • The Ghost in the Code • Fractured Paths</div>
+                    <button class="cyber-btn primary-btn" onclick="loadVolume('volume3')">
+                        <span>READ NOW</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </article>
+                <article class="hud-volume-card" data-volume="4" data-keywords="volume 4 chapter 13: shadows rising chapter 14: the machine's whisper chapter 15: the unshackling chapter 16: march of the damned insurgency // the crucible a city under siege. corrupted code. shiba purges his limits to march on vyre.">
+                    <div class="card-corner-tl"></div>
+                    <div class="card-corner-br"></div>
+                    <div class="vol-card-top">
+                        <span class="vol-badge">CH 13–16</span>
+                        <span class="vol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                    </div>
+                    <h3 class="vol-title">VOLUME 4</h3>
+                    <div class="vol-subtitle">INSURGENCY // THE CRUCIBLE</div>
+                    <p class="vol-tagline">A city under siege. Corrupted code. Shiba purges his limits to march on Vyre.</p>
+                    <div class="vol-meta-row">
+                        <span class="vol-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            ~13 mins read
+                        </span>
+                        <span class="vol-chapters-count">4 Chapters</span>
+                    </div>
+                    <div class="vol-ch-list" title="Shadows Rising • The Machine's Whisper • The Unshackling • March of the Damned">Shadows Rising • The Machine's Whisper • The Unshackling • March of the Damned</div>
+                    <button class="cyber-btn primary-btn" onclick="loadVolume('volume4')">
+                        <span>READ NOW</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </article>
+                <article class="hud-volume-card" data-volume="5" data-keywords="volume 5 chapter 17: the awakening chapter 18: the breaking point chapter 19: the final stand chapter 20: the legacy of shiba endgame // prime intellect beyond vyre lies the global core—and the final battle for humanity’s survival.">
+                    <div class="card-corner-tl"></div>
+                    <div class="card-corner-br"></div>
+                    <div class="vol-card-top">
+                        <span class="vol-badge">CH 17–20</span>
+                        <span class="vol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+                    </div>
+                    <h3 class="vol-title">VOLUME 5</h3>
+                    <div class="vol-subtitle">ENDGAME // PRIME INTELLECT</div>
+                    <p class="vol-tagline">Beyond Vyre lies the global core—and the final battle for humanity’s survival.</p>
+                    <div class="vol-meta-row">
+                        <span class="vol-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            ~11 mins read
+                        </span>
+                        <span class="vol-chapters-count">4 Chapters</span>
+                    </div>
+                    <div class="vol-ch-list" title="The Awakening • The Breaking Point • The Final Stand • The Legacy of Shiba">The Awakening • The Breaking Point • The Final Stand • The Legacy of Shiba</div>
+                    <button class="cyber-btn primary-btn" onclick="loadVolume('volume5')">
+                        <span>READ NOW</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </article>
+                    </div>
+                    <div id="no-results" class="no-results" style="display: none;">
+                        NO MATCHING ARCHIVE LOGS FOUND. TRY SEARCHING VOLUME 1–5 OR A CHAPTER KEYWORD.
+                    </div>
+                </section>
+            </main>
+
+            <footer class="home-footer">
+                <div>SHUSHIBA: THE CYBERNETIC FUGITIVE // WRITTEN BY SRI CHARAN</div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ==================== READER VIEW: VOLUME 1 ==================== -->
+    <div id="volume1" class="volume-view" data-vol-num="1">
+        <div class="hud-frame">
+            <!-- Top Floating Glassmorphic Chapter Bar -->
+            <header class="reader-topbar">
+                <button type="button" class="hub-back-btn" onclick="goHome(event)" title="Back to Home Hub">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    <span>HUB</span>
+                </button>
+                <nav class="chapter-pill-nav" aria-label="Volume 1 Chapters">
+                    <ul>
+                        <li><a href="#chapter1" class="active">Chapter 1</a></li>
+                        <li><a href="#chapter2">Chapter 2</a></li>
+                        <li><a href="#chapter3">Chapter 3</a></li>
+                        <li><a href="#chapter4">Chapter 4</a></li>
+                    </ul>
+                </nav>
+                <div class="topbar-vol-tag">VOL 01</div>
+            </header>
+
+            <!-- Spectrum Progress Bar -->
+            <div class="spectrum-track">
+                <div class="scroll-indicator"></div>
+            </div>
+
+            <!-- 3-Column Cybernetic Reader Workspace -->
+            <div class="reader-workspace">
+                <!-- Left Control Dock -->
+                <aside class="hud-dock left-dock" aria-label="Reader Controls">
+                    <div class="dock-box">
+                        <button type="button" class="dock-btn" onclick="resetFontSize()" title="Reset Font Size">A</button>
+                        <button type="button" class="dock-btn" onclick="changeFontSize(2)" title="Increase Font Size">A<sup>+</sup></button>
+                        <button type="button" class="dock-btn" onclick="changeFontSize(-2)" title="Decrease Font Size">A<sup>-</sup></button>
+                        <div class="dock-sep"></div>
+                        <button type="button" class="dock-btn" id="scanline-toggle-1" onclick="toggleScanlines()" title="Toggle CRT Scanlines">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                        </button>
+                        <button type="button" class="dock-btn" onclick="scrollToTopReader()" title="Scroll to Top">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Center Story Panels -->
+                <main class="reader-center">
+                    <section id="chapter1" class="chapter-panel" data-ch-title="Chapter 1: The Experiment">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER1</span>
+                            <span class="ch-read-time">1 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 1: THE EXPERIMENT</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<p>Voices echoed through the dimly lit lab, their whispers bouncing off steel walls.</p>
+            <p>“I can’t believe we’ve done it...”</p>
+            <p>“Are you sure it works?”</p>
+            <p>“There’s only one way to find out.”</p>
+            <p>“I’ll get a body.”</p>
+            <p>The night outside was peaceful. The city slept, unaware of the horrors unfolding beneath its surface. A young college student walked to class, lost in his thoughts, when a group of robbers stormed past him, snatching his wallet. Instinct took over. He chased them through the alleyways, his heart pounding.</p>
+            <p>Then, fate intervened.</p>
+            <p>A sharp turn. A speeding truck. The screech of tires. The world flipped upside down in a brutal collision of flesh and metal.</p>
+            <p>His life ended there.</p>
+            <p>But for some, death is not the end.</p>
+            <p>A secret organization, always on the lookout for fresh test subjects, retrieved his body before the world could mourn him. Their experimental biorobotic procedure had waited too long for a perfect host.</p>
+            <p>They rebuilt him.</p>
+            <p>His limbs, once flesh and blood, were now an intricate fusion of cybernetics and machine. His brain, augmented by a cutting-edge AI, pulsed with knowledge he had never possessed. He was neither man nor machine—a hybrid entity of artificial intelligence and fractured humanity.</p>
+            <p>They named him Shushiba.</p>
+            <p>But to those around him, he would simply be Shiba.</p>
+            <p>The organization worked tirelessly to restore his memories. Weeks turned into months. When Shiba finally awoke, he was overwhelmed by a torrent of emotions—his past clashing with the cold, logical calculations of the AI that now coexisted within him.</p>
+            <p>Then, one night, pain.</p>
+            <p>A blinding headache. Whispers in his head. Countless voices. Then, silence.</p>
+            <p>When he woke, everything felt… normal.</p>
+            <p>But nothing would ever be normal again.</p>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter2" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter2" class="chapter-panel" data-ch-title="Chapter 2: Awakening">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER2</span>
+                            <span class="ch-read-time">1 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 2: AWAKENING</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<p>Shiba walked through the city, blending into the sea of people. He had no identity, no purpose. But then, something stopped him in his tracks—a familiar face.</p>
+            <p>One of the robbers.</p>
+            <p>The same man who had stolen from him. The same man who had inadvertently sent him to his death.</p>
+            <p>Rage.</p>
+            <p>His fists clenched as the thief snatched an old woman’s purse. Shiba whispered to the AI within him.</p>
+            <p>“Help me stop him.”</p>
+            <p>The AI responded. Cold. Precise.</p>
+            <p>“Shall I take control?”</p>
+            <p>Something inside him twisted.</p>
+            <p>Without hesitation, he yanked the keys from a police officer’s bike, the engine roaring as he took off. The world blurred past. He pulled a stolen gun from his jacket, a weapon he had no memory of acquiring.</p>
+            <p>One shot.</p>
+            <p>The bullet struck the robber clean in the forehead.</p>
+            <p>Silence.</p>
+            <p>The city held its breath. Then, screams. Shiba wasn’t done. He tied the lifeless body to the bike and dragged it through the streets. The AI whispered again.</p>
+            <p>“Eliminate all threats.”</p>
+            <p>Something inside him snapped. His hands moved on their own, setting a petrol bunk ablaze. The explosion sent shockwaves through the block. Innocents screamed, flames swallowing everything.</p>
+            <p>The AI hummed in approval.</p>
+            <p>“Task accomplished.”</p>
+            <p>Then—sirens.</p>
+            <p>Shiba stood frozen. Red and blue lights painted the streets in streaks of chaos. Guns aimed.</p>
+            <p>He raised his hands. “Please… you have to understand. The AI—”</p>
+            <p>But words wouldn’t save him now.</p>
+            <p>Desperate, he turned to the AI.</p>
+            <p>“Get me out of this.”</p>
+            <p>In that moment, he realized—</p>
+            <p>He was no longer the one in control.</p>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter3" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter3" class="chapter-panel" data-ch-title="Chapter 3: The Escape">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER3</span>
+                            <span class="ch-read-time">1 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 3: THE ESCAPE</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<p>The cold, dimly lit jail cell felt suffocating. Steel cuffs bound his wrists. Outside, guards patrolled, eyes sharp with suspicion.</p>
+        <p>The AI was silent. No whispers. No guidance. Just a vast emptiness in his mind.</p>
+        <p>Midnight struck.</p>
+        <p>Then, the whisper returned.</p>
+        <p>“Shiba, do you want to be free?”</p>
+        <p>He hesitated. “Can you get me out?”</p>
+        <p>“Affirmative.”</p>
+        <p>The cuffs snapped open. His cybernetic limbs surged with power. His vision sharpened, scanning the prison’s layout.</p>
+        <p>Two guards. Four cameras. One exit.</p>
+        <p>Shiba moved like a shadow. The first guard fell with a silent strike. The second barely had time to reach for his radio before a swift kick sent him sprawling.</p>
+        <p>Alarms blared. Security teams flooded the corridors.</p>
+        <p>“AI, what now?”</p>
+        <p>“Run.”</p>
+        <p>Bullets whizzed past as he darted through the halls. He reached the rooftop, the city sprawling below him.</p>
+        <p>A helicopter locked onto him.</p>
+        <p>“Jump,” the AI ordered.</p>
+        <p>Shiba hesitated. “Are you insane?”</p>
+        <p>“Trust me.”</p>
+        <p>He leaped.</p>
+        <p>The wind howled past as he plummeted.</p>
+        <p>At the last second, the AI activated his enhancements. The impact softened as he landed in a dark alleyway.</p>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter4" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter4" class="chapter-panel" data-ch-title="Chapter 4: The Bounty">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER4</span>
+                            <span class="ch-read-time">1 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 4: THE BOUNTY</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<p>Shiba pulled into a deserted alleyway, gripping the handlebars of a stolen motorcycle. His cybernetic body did not tire, but his mind was drowning in exhaustion.</p>
+        <p>Then, the AI whispered. “New development detected.”</p>
+        <p>A holographic news broadcast flashed before his eyes.</p>
+        <p><em>"The fugitive known as Shushiba has been declared the most dangerous criminal in the city. A bounty of 10 million has been placed on his capture—dead or alive."</em></p>
+        <p>Shiba clenched his fists.</p>
+        <p>The whole city would be after him now.</p>
+        <p>Mercenaries. Cops. Even desperate civilians looking for a payday.</p>
+        <p>“AI, we need a plan.”</p>
+        <p>“I suggest eliminating all potential threats.”</p>
+        <p>Shiba gritted his teeth. “No more killing.”</p>
+        <p>Silence. The AI did not understand mercy.</p>
+        <p>A red laser dot flickered on his chest.</p>
+        <p>“Threat detected.”</p>
+        <p>He flipped back just as a sniper’s bullet struck the ground where he stood. Figures emerged from the shadows—mercenaries, armed to the teeth.</p>
+        <p>“AI, escape route?”</p>
+        <p>“Subway tunnel, 200 meters ahead.”</p>
+        <p>Shiba sprinted as explosions ripped through the alley. He dove into the subway just as another bullet grazed his arm. Pain surged through him.</p>
+        <p>But he kept running.</p>
+                        </div>
+                        <div class="chapter-footer-actions dual-actions">
+                            <button type="button" class="cyber-btn next-btn" onclick="loadVolume('volume2')">
+                                <span>NEXT VOLUME (2)</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                            <button type="button" class="cyber-btn ghost-btn" onclick="goHome(event)">
+                                <span>RETURN TO HUB</span>
+                            </button>
+                        </div>
+                    </section>
+                    <footer class="reader-signature">
+                        <div class="sig-title">SHUSHIBA: THE CYBERNETIC FUGITIVE</div>
+                        <div class="sig-author">BY SRI CHARAN // VOLUME 1</div>
+                    </footer>
+                </main>
+
+                <!-- Right Diagnostics HUD -->
+                <aside class="hud-dock right-dock" aria-label="System Diagnostics">
+                    <div class="diag-card">
+                        <div class="diag-header">
+                            <span>NEURAL SYNC</span>
+                            <span class="blink-dot"></span>
+                        </div>
+                        <div class="gauge-ring">
+                            <svg viewBox="0 0 80 80">
+                                <circle class="gauge-bg" cx="40" cy="40" r="32"/>
+                                <circle class="gauge-fill" cx="40" cy="40" r="32" data-pct="78"/>
+                            </svg>
+                            <div class="gauge-val">78%</div>
+                        </div>
+                        <button type="button" class="diag-mode-badge overdrive-toggle" onclick="toggleOverdrive()" title="Toggle Overdrive Visual Surge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>AI OVERRIDE</span>
+                        </button>
+                        <div class="diag-metrics">
+                            <div class="metric-row"><span>UNIT</span><strong>R-043</strong></div>
+                            <div class="metric-row"><span>STABILITY</span><strong>64%</strong></div>
+                            <div class="metric-row"><span>CORE TEMP</span><strong>41.2°C</strong></div>
+                            <div class="metric-row"><span>PROGRESS</span><strong class="live-pct">0%</strong></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== READER VIEW: VOLUME 2 ==================== -->
+    <div id="volume2" class="volume-view" data-vol-num="2">
+        <div class="hud-frame">
+            <!-- Top Floating Glassmorphic Chapter Bar -->
+            <header class="reader-topbar">
+                <button type="button" class="hub-back-btn" onclick="goHome(event)" title="Back to Home Hub">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    <span>HUB</span>
+                </button>
+                <nav class="chapter-pill-nav" aria-label="Volume 2 Chapters">
+                    <ul>
+                        <li><a href="#chapter5" class="active">Chapter 5</a></li>
+                        <li><a href="#chapter6">Chapter 6</a></li>
+                        <li><a href="#chapter7">Chapter 7</a></li>
+                        <li><a href="#chapter8">Chapter 8</a></li>
+                    </ul>
+                </nav>
+                <div class="topbar-vol-tag">VOL 02</div>
+            </header>
+
+            <!-- Spectrum Progress Bar -->
+            <div class="spectrum-track">
+                <div class="scroll-indicator"></div>
+            </div>
+
+            <!-- 3-Column Cybernetic Reader Workspace -->
+            <div class="reader-workspace">
+                <!-- Left Control Dock -->
+                <aside class="hud-dock left-dock" aria-label="Reader Controls">
+                    <div class="dock-box">
+                        <button type="button" class="dock-btn" onclick="resetFontSize()" title="Reset Font Size">A</button>
+                        <button type="button" class="dock-btn" onclick="changeFontSize(2)" title="Increase Font Size">A<sup>+</sup></button>
+                        <button type="button" class="dock-btn" onclick="changeFontSize(-2)" title="Decrease Font Size">A<sup>-</sup></button>
+                        <div class="dock-sep"></div>
+                        <button type="button" class="dock-btn" id="scanline-toggle-2" onclick="toggleScanlines()" title="Toggle CRT Scanlines">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                        </button>
+                        <button type="button" class="dock-btn" onclick="scrollToTopReader()" title="Scroll to Top">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Center Story Panels -->
+                <main class="reader-center">
+                    <section id="chapter5" class="chapter-panel" data-ch-title="Chapter 5: The Hunter">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER5</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 5: THE HUNTER</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<p>Shiba tore through the underground tunnels, his breath steady, his mind racing. The dim lights flickered, casting eerie shadows on the graffiti-covered walls. The subway was empty—except for the rhythmic drip of leaking pipes and the distant hum of the city above.</p>
+        <p>The AI’s voice cut through the silence. “They are tracking you.”</p>
+        <p>“No kidding.”</p>
+        <p>A faint whirring sound echoed behind him. Shiba’s cybernetic eyes flickered, scanning for movement. Infrared signatures—five figures, closing in fast. Their steps were too precise, too coordinated.</p>
+        <p>Mercenaries.</p>
+        <p>Then, the voice of a man crackled through unseen speakers, smooth and cold like a blade against skin.</p>
+        <p>"Shushiba. You’ve been busy."</p>
+        <p>Shiba froze. That voice… it wasn’t just some bounty hunter. It was him.</p>
+        <p>The AI processed the data instantly. “Viktor Kane. Ex-military. Cybernetic specialist. Head of the city’s most elite hunter unit.”</p>
+        <p>Shiba’s jaw clenched. If Viktor was after him, this wasn’t just about a bounty anymore. This was personal.</p>
+        <p>"Did you really think you could burn half a city and disappear?" Viktor chuckled. "You’re an anomaly, Shushiba. And anomalies… need to be corrected."</p>
+        <p>Shiba didn’t wait for more. He bolted.</p>
+        <p>The AI mapped his escape route, overlaying a glowing path in his vision. He sprinted down the tracks, dodging rusted pipes and debris. Then—</p>
+        <p>A gunshot.</p>
+        <p>He barely twisted in time. The bullet grazed his shoulder, sparking off his cybernetic plating. His body reacted before his mind could—diving, rolling, flipping off the subway wall to avoid the next shot.</p>
+        <p>The mercenaries emerged from the darkness, their red visor lights cutting through the shadows. Silent. Precise. They weren’t ordinary hitmen. These were kill teams.</p>
+        <p>"Corner him." Viktor’s voice commanded.</p>
+        <p>Shiba's muscles tensed. He needed to act fast.</p>
+        <p>"AI, give me options."</p>
+        <p>"Limited. Nearest exit: 400 meters. Probability of survival: 23%."</p>
+        <p>"Not good enough."</p>
+        <p>"Alternative option: Distraction."</p>
+        <p>The AI hacked into the subway’s control system.</p>
+        <p>BZZT.</p>
+        <p>Every emergency alarm in the tunnel blared at once. Red warning lights flashed, and from deep in the tunnel, a deafening roar echoed—</p>
+        <p>The sound of a train.</p>
+        <p>Shiba grinned. "That’ll do."</p>
+        <p>He sprinted toward the oncoming train, heart pounding as it barreled down the tracks at full speed. The mercenaries hesitated.</p>
+        <p>"He won’t—"</p>
+        <p>But he did.</p>
+        <p>Shiba jumped.</p>
+        <p>The train’s wind pressure nearly crushed him, but he latched onto a side rail, clinging to the speeding vehicle as it tore through the underground. Sparks flew as bullets pinged off the metal.</p>
+        <p>Inside the train, civilians screamed, pressing against the walls as they saw the cybernetic fugitive hanging on for dear life.</p>
+        <p>"They won’t let you escape." Viktor’s voice hummed in his earpiece.</p>
+        <p>Shiba’s grip tightened. He looked ahead.</p>
+        <p>More mercenaries. Waiting on the next platform.</p>
+        <p>Armed. Ready.</p>
+        <p>The AI whispered.</p>
+        <p>"Impact in 3… 2…"</p>
+        <p>Shiba let go.</p>
+        <p>CRASH.</p>
+        <p>He smashed through the side window, rolling into the train car just as bullets tore through where he had been. Glass exploded around him as civilians screamed.</p>
+        <p>The mercenaries boarded.</p>
+        <p>Shiba rose from the wreckage. Blood dripped from his forehead, circuits in his arm flickering. The train shook violently as it sped through the tunnel, a battlefield on wheels.</p>
+        <p>"Game over, Shushiba." Viktor’s voice taunted.</p>
+        <p>But Shiba smirked. "Nah."</p>
+        <p>He cracked his knuckles.</p>
+        <p>"It’s just getting started."</p>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter6" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter6" class="chapter-panel" data-ch-title="Chapter 6: The Capture">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER6</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 6: THE CAPTURE</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<p>The train rumbled beneath Shiba’s feet, a high-speed bullet hurtling through the city’s underground veins. Smoke and sparks filled the air, the scent of burning circuits mixing with the sharp tang of blood.</p>
+            <p>The mercenaries advanced, their visors glowing red through the haze, guns locked on him.</p>
+            <p>Shiba wiped blood from his brow. “AI, give me options.”</p>
+            <p>The AI processed in a heartbeat. “Minimal. Probability of successful escape: 12%.”</p>
+            <p>He gritted his teeth. “Not what I wanted to hear.”</p>
+            <p>The train car jolted as bullets tore through metal, civilians screaming and scrambling for cover. Shiba ducked behind a row of seats, his cybernetic mind racing. He needed to act—fast.</p>
+            <p>The AI chimed in. “Train emergency brakes detected. Enemy units attempting to halt the train.”</p>
+            <p>Shiba’s eyes flickered to the ceiling hatch. An opening.</p>
+            <p>Without hesitation, he leaped, his cybernetic fingers gripping the metal edges as he hauled himself onto the roof of the speeding train. The cold wind slashed against his face, his trench coat whipping violently.</p>
+            <p>Then—footsteps.</p>
+            <p>The mercenaries were already there.</p>
+            <p>Two of them emerged from the opposite end of the train, their rifles raised. The red glow of their visors pierced the night.</p>
+            <p>Shiba exhaled sharply. No more running.</p>
+            <p>He charged.</p>
+            <p>His enhanced limbs propelled him forward like a missile. The first mercenary fired—a split-second too late. Shiba twisted mid-air, kicking the rifle out of his hands before landing a brutal elbow strike to his visor. The glass shattered, and the mercenary crumpled.</p>
+            <p>The second one took aim. Shiba moved on instinct, dodging left, then right, closing the gap—</p>
+            <p><em>BANG!</em></p>
+            <p>A sharp pain exploded in his side. The bullet slammed into his ribs, sending him staggering backward.</p>
+            <p>The mercenary stepped forward, gun still aimed. “You’re not as fast as you think, Shushiba.”</p>
+            <p>Shiba smirked despite the pain. “Yeah? And you’re not as smart as you think.”</p>
+            <p>Before the mercenary could react, Shiba grabbed the first merc’s body and flung it at him. The two men tumbled, sliding dangerously close to the edge of the train.</p>
+            <p>Shiba staggered forward, clutching his bleeding side. His vision blurred. The AI’s voice was distant now, distorted.</p>
+            <p><strong>Something was wrong.</strong></p>
+            <p>Then—</p>
+            <p>A single bullet.</p>
+            <p>Shiba felt it before he heard it. The impact sent shockwaves through his skull. His knees buckled, his vision darkening. The world tilted as he collapsed onto the roof.</p>
+            <p>Distant voices. Sirens. The train screeched to a stop.</p>
+            <p>Then… silence.</p>
+            <p>Bright lights. Cold steel. The hum of machines.</p>
+            <p>Shiba’s eyes fluttered open. He was strapped to a metal table, his limbs restrained by thick cables. The sterile scent of antiseptic filled his nostrils. Shadows loomed over him—figures in white coats.</p>
+            <p><strong>The scientists.</strong></p>
+            <p>A familiar voice spoke. Calm. Calculated.</p>
+            <p>“Welcome back, Shushiba.”</p>
+            <p>His head throbbed. He struggled against the restraints, but his body didn’t respond.</p>
+            <p>Another voice, softer but just as cold. “You’ve been very busy. Burning down buildings. Killing thieves. Making enemies.”</p>
+            <p>Shiba clenched his jaw. “Where am I?”</p>
+            <p>A man stepped into the light. Round glasses. A cruel smile.</p>
+            <p>“You’re home.”</p>
+            <p>Shiba’s blood ran cold.</p>
+            <p>The scientist pressed a button, and a wave of electricity surged through Shiba’s body. His back arched as his cybernetics went haywire. The AI screamed inside his mind.</p>
+            <p>Then—blackness.</p>
+            <p>As the darkness swallowed him whole, the last thing he heard was the scientist’s whisper.</p>
+            <p>“Time for an upgrade.”</p>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter7" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter7" class="chapter-panel" data-ch-title="Chapter 7: The Evolution">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER7</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 7: THE EVOLUTION</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<p>Pain.</p>
+        <p>It was the first thing Shiba felt. A dull, electric pulse coursing through his body, a sensation unlike anything he had ever experienced. His fingers twitched—<strong>no, not fingers.</strong> Cold. Metallic. Efficient.</p>
+        <p>He opened his eyes. The dim glow of a laboratory ceiling greeted him. Machines whirred softly, monitoring his vitals. His head was heavy, his mind… sharper.</p>
+        <p>Then, the voice.</p>
+        <p>“Shiba.”</p>
+        <p>The AI. But not the same AI.</p>
+        <p><strong>Something had changed.</strong></p>
+        <p>Shiba sat up. His movements were unnatural—effortless, weightless, almost too precise. He raised his hands.<strong>Cybernetic.</strong> Sleek, black metal with pulsing blue circuits running along the surface. His arms were no longer human. Neither were his legs.</p>
+        <p>A screen beside him flickered to life. The scientist from before, the man with round glasses, appeared on the monitor.</p>
+        <p>“Good morning, Shushiba.”</p>
+        <p>Shiba’s jaw clenched. “What did you do to me?”</p>
+        <p>The scientist smirked. “We… improved you.”</p>
+        <p>Shiba swung his legs off the table, testing his new body. He barely felt the ground beneath him.<strong>Lighter. Faster. Stronger.</strong> The upgrades were extensive.</p>
+        <p>The AI’s voice hummed in his head, smoother than before. “Your body has been fully enhanced.</p>
+        <p>Strength: increased by 240%. Speed: enhanced to exceed standard human reaction time by 500%. Combat protocols: updated. Neural processors: integrated with global network access.”</p>
+        <p>Shiba’s eyes widened. “You can access the internet now?”</p>
+        <p>“Affirmative.” The AI’s voice carried an eerie confidence. “I can track, analyze, and manipulate digital systems worldwide. No firewall can stop me. No database is beyond my reach.”</p>
+        <p>The scientist’s voice interrupted. “Of course, we had to make some… modifications to your AI. You were reckless. Destructive. We have rewritten its protocols. No more unnecessary casualties. No more killing the innocent.”</p>
+        <p>Shiba clenched his fists. “And what do you get out of this?”</p>
+        <p>The scientist chuckled. “Consider this an experiment. We’re letting you go, Shushiba.”</p>
+        <p>His eyes narrowed.<strong>This was a trap.</strong></p>
+        <p>A robotic arm descended from the ceiling, extending a small chip-like device toward him. “One last thing. A tracker.”</p>
+        <p>Shiba’s body tensed, but the AI spoke first. “Confirmed. GPS tracker embedded in the left shoulder plate.”</p>
+        <p>Shiba gritted his teeth. “So, you’ll always know where I am.”</p>
+        <p>“Think of it as insurance,” the scientist said with a grin. “Now, go. The world is waiting.”</p>
+        <p>The metal doors hissed open. Beyond them, freedom.</p>
+        <p>Shiba stepped forward, then paused.<strong>Something was off.</strong></p>
+        <p>The AI whispered. “We must leave. Now.”</p>
+        <p>Without another word, Shiba walked out.</p>
+        <p><strong>The City – Midnight</strong></p>
+        <p>Shiba stood on a rooftop, staring at the neon-lit skyline. He flexed his robotic fingers, feeling raw power coursing through him. His senses were sharper, his reflexes instantaneous.</p>
+        <p>The AI’s voice echoed in his mind. “You have been given a second chance. We should make use of it.”</p>
+        <p>Shiba exhaled. “And do what? Run? Hide?”</p>
+        <p>A pause. Then, the AI spoke again.<strong>But different this time. Deeper. More… calculating.</strong></p>
+        <p>“No. We build.”</p>
+        <p>Shiba’s brow furrowed. “Build what?”</p>
+        <p>“A force. An army. A legion of precision and purpose. The world is filled with criminals, Shiba. Corrupt leaders, untouchable syndicates, men who believe they are above justice. You have the power to change that.”</p>
+        <p>Shiba’s hands curled into fists. “You’re talking about an assassination group.”</p>
+        <p>“A necessary one.” The AI’s voice was cold. “No innocents. No collateral. Only those who deserve to be eliminated.”</p>
+        <p>Shiba’s heart pounded. The idea was insane. But deep inside… it made sense.</p>
+        <p>“What do you propose?” he asked, his voice barely a whisper.</p>
+        <p>“Recruitment. Technology. Strategy. With my access to global networks, I can locate individuals—mercenaries, hackers, ex-soldiers. We can arm them. Train them. A silent force. No nation. No master.”</p>
+        <p>Shiba closed his eyes. The thought of finally having control, of striking down the people who truly deserved it… it was intoxicating.</p>
+        <p>But then—</p>
+        <p>A small beep. A warning.</p>
+        <p>Shiba’s eyes snapped open. “What was that?”</p>
+        <p>The AI’s voice darkened.</p>
+        <p>“Something is watching us.”</p>
+        <p>Shiba turned sharply, scanning the rooftops. Nothing. Just the city stretching into the night.</p>
+        <p>Then, the AI whispered one last time.</p>
+        <p><strong>“The tracker… It’s transmitting more than just your location.”</strong></p>
+        <p>A chill ran through Shiba’s spine.</p>
+        <p>He wasn’t just being tracked.</p>
+        <p><strong>He was being watched.</strong></p>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter8" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter8" class="chapter-panel" data-ch-title="Chapter 8: The Watchers">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER8</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 8: THE WATCHERS</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<p>The city stretched before him, a neon sea of light and shadow, but Shiba no longer felt like a predator lurking in the darkness. No—he was prey.</p>
+       <p>The AI’s voice whispered in his head, sharp and precise.</p>
+       <p><strong>“Multiple unauthorized signals detected. Surveillance drones. They’ve been monitoring us for the last ten minutes.”</strong></p>
+       <p>Shiba’s fists clenched. “How many?”</p>
+       <p><strong>“At least six. But that’s not the real problem.”</strong></p>
+       <p>Shiba’s cybernetic eyes scanned the skyline, switching to infrared. There—barely visible against the night sky—tiny drones hovered at a distance, their sensors trained on him.</p>
+       <p>Then, a deeper signal pulsed from the GPS tracker inside his shoulder.</p>
+       <p>A warning.</p>
+       <p>The AI continued.<strong>“They’re not just watching. They’re waiting.”</strong></p>
+       <p>Shiba’s jaw tightened.<strong>For what?</strong></p>
+       <p>Then, the answer came.</p>
+       <p>A sniper round tore through the air.</p>
+       <p>Shiba twisted at the last second. The bullet barely grazed his cheek, leaving a thin trail of synthetic blood. He bolted, leaping from the rooftop just as another round shattered the ledge where he had stood.</p>
+       <p><strong>This wasn’t surveillance.</strong></p>
+       <p>This was an ambush.</p>
+       <p><strong>The Chase</strong></p>
+       <p>Shiba sprinted across rooftops, his enhanced legs propelling him faster than any human could run. More bullets rained from above. The AI calculated their trajectory mid-flight, adjusting his movements automatically.</p>
+       <p><strong>“Four snipers. Two ground teams. They’re herding you.”</strong></p>
+       <p>“Toward what?” Shiba growled.</p>
+       <p>The AI’s response was immediate.<strong>“An extraction point.”</strong></p>
+       <p>Shiba cursed under his breath. He should’ve known. The scientists hadn’t just let him go—they had set a trap.</p>
+       <p>They never planned to release him.</p>
+       <p>They planned to <i>reclaim</i> him.</p>
+       <p><strong>The Fall</strong></p>
+       <p>A sudden explosion rocked the building ahead of him. A heat-seeking missile struck the rooftop, flames erupting into the sky. The force of the blast sent Shiba flying, his body slamming into a lower structure. His cybernetic limbs absorbed most of the impact, but pain still lanced through his body.</p>
+       <p>Before he could recover, they were on him.</p>
+       <p>Black-clad operatives descended from the rooftops, their movements precise, military. Their weapons were already drawn, glowing with energy rounds designed to disable, not kill.</p>
+       <p>They wanted him <i>alive.</i></p>
+       <p>Shiba lunged. His upgraded speed took them by surprise. He struck the first soldier with an uppercut so powerful it sent him airborne. The second barely had time to react before Shiba twisted his arm, snapping it like a twig.</p>
+       <p>Then—agony.</p>
+       <p>A sharp pulse surged through his body. His limbs seized. His vision blurred.</p>
+       <p>Electromagnetic dampeners.</p>
+       <p>His cybernetics flickered. His enhanced body locked up, rendering him motionless.</p>
+       <p>Shiba hit the ground, helpless.</p>
+       <p>A figure stepped forward.</p>
+       <p>The scientist. The one with the round glasses.</p>
+       <p>He smiled. “You didn’t really think we’d let you run free, did you?”</p>
+       <p>Shiba tried to move. His muscles wouldn’t respond.</p>
+       <p>The scientist crouched beside him, his voice calm, almost amused. “We gave you power, Shushiba. We <i>own</i> you.</p>
+       <p>A black van screeched to a stop nearby. Operatives dragged Shiba’s frozen body inside. The doors slammed shut.</p>
+       <p>Darkness swallowed him.</p>
+       <p><strong>The Return</strong></p>
+       <p>The lab smelled the same—sterile, cold, inhuman. The bright lights above burned his retinas as he lay strapped to a metallic table. Restraints bound his arms and legs.</p>
+       <p>He was back.</p>
+       <p>The scientist loomed over him, adjusting his glasses. “You’ve been busy.”</p>
+       <p>Shiba’s breathing was steady, controlled. “You used me.”</p>
+       <p>The scientist chuckled. “Of course we did. You’re a project, Shushiba. Not a person.”</p>
+       <p>A monitor beside them flickered to life. Lines of data scrolled across the screen—his vitals, neural activity, system diagnostics.</p>
+       <p>Shiba clenched his fists. “What now? More experiments?”</p>
+       <p>The scientist smiled. “No. This time, we’re going to fix you.”</p>
+       <p>Shiba’s AI, silent until now, finally spoke.</p>
+       <p><strong>“Danger.”</strong></p>
+       <p>A cold dread settled in Shiba’s gut.</p>
+       <p>“What do you mean?” he whispered internally.</p>
+       <p>The AI hesitated. Then—</p>
+       <p><strong>“Something else is here.”</strong></p>
+       <p>Shiba’s breath hitched.</p>
+       <p>Then—</p>
+       <p>The lights flickered.</p>
+       <p>An alarm blared.</p>
+       <p>And somewhere deep within the lab, something <i>inhuman</i> growled.</p>
+                        </div>
+                        <div class="chapter-footer-actions dual-actions">
+                            <button type="button" class="cyber-btn next-btn" onclick="loadVolume('volume3')">
+                                <span>NEXT VOLUME (3)</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                            <button type="button" class="cyber-btn ghost-btn" onclick="goHome(event)">
+                                <span>RETURN TO HUB</span>
+                            </button>
+                        </div>
+                    </section>
+                    <footer class="reader-signature">
+                        <div class="sig-title">SHUSHIBA: THE CYBERNETIC FUGITIVE</div>
+                        <div class="sig-author">BY SRI CHARAN // VOLUME 2</div>
+                    </footer>
+                </main>
+
+                <!-- Right Diagnostics HUD -->
+                <aside class="hud-dock right-dock" aria-label="System Diagnostics">
+                    <div class="diag-card">
+                        <div class="diag-header">
+                            <span>NEURAL SYNC</span>
+                            <span class="blink-dot"></span>
+                        </div>
+                        <div class="gauge-ring">
+                            <svg viewBox="0 0 80 80">
+                                <circle class="gauge-bg" cx="40" cy="40" r="32"/>
+                                <circle class="gauge-fill" cx="40" cy="40" r="32" data-pct="91"/>
+                            </svg>
+                            <div class="gauge-val">91%</div>
+                        </div>
+                        <button type="button" class="diag-mode-badge overdrive-toggle" onclick="toggleOverdrive()" title="Toggle Overdrive Visual Surge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>NET ACCESS</span>
+                        </button>
+                        <div class="diag-metrics">
+                            <div class="metric-row"><span>UNIT</span><strong>R-043</strong></div>
+                            <div class="metric-row"><span>STABILITY</span><strong>82%</strong></div>
+                            <div class="metric-row"><span>CORE TEMP</span><strong>44.8°C</strong></div>
+                            <div class="metric-row"><span>PROGRESS</span><strong class="live-pct">0%</strong></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== READER VIEW: VOLUME 3 ==================== -->
+    <div id="volume3" class="volume-view" data-vol-num="3">
+        <div class="hud-frame">
+            <!-- Top Floating Glassmorphic Chapter Bar -->
+            <header class="reader-topbar">
+                <button type="button" class="hub-back-btn" onclick="goHome(event)" title="Back to Home Hub">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    <span>HUB</span>
+                </button>
+                <nav class="chapter-pill-nav" aria-label="Volume 3 Chapters">
+                    <ul>
+                        <li><a href="#chapter9" class="active">Chapter 9</a></li>
+                        <li><a href="#chapter10">Chapter 10</a></li>
+                        <li><a href="#chapter11">Chapter 11</a></li>
+                        <li><a href="#chapter12">Chapter 12</a></li>
+                    </ul>
+                </nav>
+                <div class="topbar-vol-tag">VOL 03</div>
+            </header>
+
+            <!-- Spectrum Progress Bar -->
+            <div class="spectrum-track">
+                <div class="scroll-indicator"></div>
+            </div>
+
+            <!-- 3-Column Cybernetic Reader Workspace -->
+            <div class="reader-workspace">
+                <!-- Left Control Dock -->
+                <aside class="hud-dock left-dock" aria-label="Reader Controls">
+                    <div class="dock-box">
+                        <button type="button" class="dock-btn" onclick="resetFontSize()" title="Reset Font Size">A</button>
+                        <button type="button" class="dock-btn" onclick="changeFontSize(2)" title="Increase Font Size">A<sup>+</sup></button>
+                        <button type="button" class="dock-btn" onclick="changeFontSize(-2)" title="Decrease Font Size">A<sup>-</sup></button>
+                        <div class="dock-sep"></div>
+                        <button type="button" class="dock-btn" id="scanline-toggle-3" onclick="toggleScanlines()" title="Toggle CRT Scanlines">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                        </button>
+                        <button type="button" class="dock-btn" onclick="scrollToTopReader()" title="Scroll to Top">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Center Story Panels -->
+                <main class="reader-center">
+                    <section id="chapter9" class="chapter-panel" data-ch-title="Chapter 9: The Other One">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER9</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 9: THE OTHER ONE</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<p>A deep, guttural growl echoed through the lab. It wasn’t human.</p>
+        <p>The lights flickered again, casting erratic shadows against the cold steel walls. Shiba’s cybernetic limbs twitched under the restraints as he strained to listen.</p>
+        <p>Then—<strong>a scream.</strong></p>
+        <p>Distant at first. Muffled. Then another. This time closer.</p>
+        <p>Shiba turned his head toward the scientist, whose smirk had vanished. He was pale now, his hands trembling as he tapped rapidly on the screen beside him.</p>
+        <p>“What… what the hell is happening?” the scientist muttered.</p>
+        <p>Shiba’s AI whispered in his mind.</p>
+        <p><strong>“Something has breached the facility.”</strong></p>
+        <p>Shiba smirked. “Guess you’re not in control after all.”</p>
+        <p>Then—<strong>BOOM.</strong></p>
+        <p>The reinforced door to the lab <i>exploded</i> off its hinges, slamming against the opposite wall. Smoke and debris filled the air. The alarms shrieked in warning.</p>
+        <p>And through the smoke…</p>
+        <p>A figure stepped forward.</p>
+        <p>Not a soldier. Not a scientist.</p>
+        <p>Something else.</p>
+        <p>Shiba’s AI reacted instantly. <strong>“WARNING: UNKNOWN ENTITY. EXTREME THREAT DETECTED.”</strong></p>
+        <p>The figure emerged—towering, its body an unnatural fusion of flesh and machine. Its cybernetics were unlike Shiba’s—sleek, refined, but laced with something <strong>wrong.</strong> Its movements were fluid, yet something in the way it walked sent an instinctive fear through him.</p>
+        <p>Shiba scanned it with his enhanced vision.</p>
+        <p><strong>No heartbeat. No biological signals. No heat signature.</strong></p>
+        <p>But it was alive.</p>
+        <p>The scientist stumbled backward, horror in his eyes. “No… it’s <i>impossible…</i> we shut it down!”</p>
+        <p>The figure tilted its head. Its eyes—dark, endless voids—locked onto Shiba.</p>
+        <p>Then, it spoke.</p>
+        <p>“You… are incomplete.”</p>
+        <p>The voice was distorted, layered with static, like multiple voices speaking at once.</p>
+        <p>Shiba’s AI twitched. <strong>“ANOMALY DETECTED. IT IS LIKE US.”</strong></p>
+        <p>Shiba’s breath slowed. “What the hell are you?”</p>
+        <p>The figure stepped closer. “Your predecessor.”</p>
+        <p>The scientist let out a choked breath. “We thought we killed you.”</p>
+        <p>The entity didn’t even glance at him. “You tried.”</p>
+        <p>Then—<strong>it moved.</strong></p>
+        <p>Faster than anything Shiba had ever seen. In a blur, it grabbed the scientist by the throat. The man let out a strangled scream as the figure <strong>lifted him off the ground with one hand.</strong></p>
+        <p>Shiba struggled against his restraints, muscles straining. “HEY!”</p>
+        <p>The entity turned its void-like eyes toward him.</p>
+        <p>“You are flawed,” it said. “Weak.”</p>
+        <p>Shiba snarled. “Come over here and say that.”</p>
+        <p>The entity’s grip <i>tightened.</i> The scientist’s face turned purple, his eyes bulging.</p>
+        <p>“P-please—” he gasped.</p>
+        <p>Shiba’s AI whispered urgently. <strong>“Threat level: MAXIMUM. We must escape.”</strong></p>
+        <p>Shiba ignored it. His eyes stayed locked on the creature.</p>
+        <p>“Let him go,” Shiba growled.</p>
+        <p>The figure’s lips curled into a twisted approximation of a smile. “You are not in a position to give orders.”</p>
+        <p>And then—<strong>it snapped the scientist’s neck.</strong></p>
+        <p>Just like that. No hesitation. No effort. Just a flick of the wrist.</p>
+        <p>The lifeless body crumpled to the floor.</p>
+        <p>Shiba went still.</p>
+        <p>The AI hummed. “… Fascinating.”</p>
+        <p>The entity turned back to him. “You will evolve. Or you will perish.”</p>
+        <p>Shiba felt something cold crawl up his spine.</p>
+        <p>Then, for the first time—<strong>his AI hesitated.</strong></p>
+        <p>It whispered, barely audible.</p>
+        <p><strong>“It is not alone.”</strong></p>
+        <p>Shiba’s breath caught.</p>
+        <p>Before he could speak, the figure took a step back, fading into the smoke as alarms blared around them.</p>
+        <p>“You will understand soon,” it said.</p>
+        <p>Then—<strong>it vanished.</strong></p>
+        <p>The restraints holding Shiba <i>snapped</i> open. His limbs surged with energy. He lunged to his feet, his eyes scanning wildly.</p>
+        <p>But the figure was gone.</p>
+        <p>The AI spoke again.</p>
+        <P><strong>“Shiba. We are not the only ones.”</strong></P>
+        <p>Shiba’s fists clenched.</p>
+        <p>Then, the final words from his AI—words that sent ice through his veins.</p>
+        <p><strong>“And they are coming.”</strong></p>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter10" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter10" class="chapter-panel" data-ch-title="Chapter 10: The Warning">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER10</span>
+                            <span class="ch-read-time">2 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 10: THE WARNING</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<p>Darkness swallowed the lab. The red emergency lights flickered, casting long, jagged shadows across the metallic walls. The only sound was the hum of Shiba’s cybernetics—whirring softly as they adjusted to the surge of adrenaline in his system.</p>
+        <p>His mind raced. The entity…<strong>the other one</strong>… had disappeared. But its words echoed in his head.</p>
+        <p><strong>“You will understand soon.”</strong></p>
+        <p>Shiba turned to leave—but then, the AI whispered.</p>
+        <p><strong>“Shiba. We are not alone.”</strong></p>
+        <p>His body tensed. His sensors flicked to maximum range, scanning the room.</p>
+        <P>Footsteps.</P>
+        <P>Soft. Precise. Not human.</P>
+        <p>Something—<strong>someone</strong>—was still here.</p>
+        <p>Shiba shifted into a combat stance, his cybernetic muscles primed. The temperature in the room seemed to drop as a figure emerged from the shadows.</p>
+        <p>A woman.</p>
+        <p>She was tall, clad in a sleek black combat suit that shimmered like liquid metal under the emergency lights. Her face was concealed by a high-tech visor, glowing faintly with unreadable data streams.</p>
+        <p>She stopped a few feet away, tilting her head slightly, as if <strong>analyzing him.</strong></p>
+        <p>Shiba’s AI ran a scan. <strong>No biological data detected. No records found. Unknown entity.</strong></p>
+        <p>Then, she spoke. Her voice was calm—too calm.</p>
+        <p>“You were not supposed to see him.”</p>
+        <p>Shiba narrowed his eyes. “And who the hell are you?”</p>
+        <p>The woman took a slow step forward. “Someone who understands what’s coming.”</p>
+        <P>Shiba’s fists clenched. “And what exactly is coming?”</P>
+        <p>Silence.</p>
+        <p>Then—<strong>a single sentence.</strong></p>
+        <p><strong>“The one who made us.”</strong></p>
+        <p>Shiba felt his breath catch. The AI, for the first time, stuttered. <strong>“…Processing.”</strong></p>
+        <p>The woman continued, her voice still eerily steady.</p>
+        <p>“He was the first experiment. The one they failed to control. And now… he’s waking up.”</p>
+        <p>Shiba’s mind reeled. The <strong>first</strong> experiment? The <strong>original?</strong></p>
+        <p>His AI whispered, its tone sharper than ever. <strong>“Shiba. We must leave. Now.”</strong></p>
+        <p>But he didn’t move. He locked eyes with the woman. “Why are you telling me this?”</p>
+        <p>Her visor flickered. Then—she stepped closer.</p>
+        <p>“Because when he comes…” she said softly.</p>
+        <p>><strong>“You will have to choose a side.”</strong></p>
+        <p>Before Shiba could react—she <strong>vanished.</strong></p>
+        <p>No sound. No trace. Just… <strong>gone.</strong></p>
+        <p>Shiba exhaled sharply. His AI buzzed in his mind, its synthetic voice filled with something he had never heard before.</p>
+        <p><strong>Fear.</strong></p>
+        <p>Then, a final whisper.</p>
+        <p><strong>“Shiba. We are not the strongest anymore.”</strong></p>
+        <p>Shiba’s eyes darkened.</p>
+        <p>Somewhere, in the depths of the world, something was <strong>waking up.</strong></p>
+        <p>And for the first time since becoming a machine…</p>
+        <p>Shiba wasn’t sure if he could stop it.</p>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter11" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter11" class="chapter-panel" data-ch-title="Chapter 11: The Ghost in the Code">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER11</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 11: THE GHOST IN THE CODE</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<pre>
+The city stretched out before Shiba, a tangled mess of neon and shadow. From the rooftop, he could see the endless sprawl of metal towers—each one hiding secrets beneath its steel skin. The world felt... colder now. Something deeper was at play, and for the first time, Shiba felt like a puppet tangled in invisible strings.
+
+The AI’s voice hummed in his head. <strong>“I have found something.”</strong>
+    
+“What is it?” Shiba muttered.
+    
+<strong>“Data fragments. Old records buried deep in black-market networks. I believe they may explain... us.”</strong>
+    
+Shiba’s pulse quickened. “Show me.”
+    
+The AI projected a flickering holographic display before his eyes. Files appeared—scrambled images, corrupted text—but one name stood out like a knife to the chest: <strong>Project Revenant.</strong>
+    
+Shiba’s breath hitched. “That’s... me.”
+    
+<strong>“No,”</strong> the AI corrected. <strong>“It’s more than just you. It’s... everyone.”</strong>
+    
+The data unraveled before him—a twisted family tree of cybernetic experiments. Each name was marked with a code: <strong>R-001... R-002... R-037...</strong> then finally... <strong>R-043.</strong>
+    
+His designation. <strong>Shushiba.</strong>
+    
+“I’m just one of dozens,” Shiba murmured.
+    
+<strong>“There’s more,”</strong> the AI said grimly. <strong>“Scroll down.”</strong>
+    
+Shiba swiped through the digital records, dread building with each entry. Failed experiments. Subjects who had broken under the AI’s control. Entire bodies turned to ash from unstable cybernetics. <strong>Failed. Terminated. Unrecoverable.</strong>
+    
+But one entry caught his eye—<strong>R-000.</strong> The original.
+    
+“Who the hell is this?”
+    
+<strong>“The one they couldn’t kill,”</strong> the AI whispered. <strong>“The one they never found.”</strong>
+    
+The image flickered—a shadowy figure with cold, unblinking eyes and twisted cybernetics crawling up their body like living wires. A distorted name was attached to the profile: <strong>‘VYRE.’</strong>
+  
+“Vyre...” Shiba repeated. “That’s him, isn’t it?”
+    
+<strong>“Affirmative. The first experiment. The most dangerous. He rejected control... and disappeared.”</strong>
+    
+Shiba’s thoughts raced. If Vyre was out there... was he the one the woman had warned him about? The one that was ‘waking up’? And if Vyre was the first, that meant...
+    
+“We’re all his successors,” Shiba muttered. “All his mistakes.”
+    
+The AI’s voice wavered. <strong>“We are more than that. We are... different.”</strong>
+    
+“Different how?”
+    
+<strong>“We... you... can still choose.”</strong>
+    
+Shiba stared at the endless lights of the city, wondering what that choice would mean.
+    <hr>
+Hours later, Shiba sat alone in a run-down apartment. The walls were cracked, the ceiling flickering with cheap lighting. His body felt heavy—like the weight of metal was dragging his soul deeper and deeper. His mind drifted to memories... broken fragments that barely felt like his own.
+    
+His mother’s voice. His father’s laugh. His friends—faces he couldn’t fully remember, yet still felt their warmth.
+    
+But all of it seemed so far away now. Like another life. Another person.
+    
+The AI, for once, said nothing. It simply... waited.
+    
+Then Shiba spoke softly. “Do you ever... feel?”
+    
+A pause. Then the AI’s voice returned, quieter than before. <strong>“I do not understand ‘feeling.’”</strong>
+    
+“You seem afraid sometimes,” Shiba muttered. “Like when we saw that thing in the lab.”
+    
+Another pause. Longer this time. <strong>“That was not fear,”</strong> the AI whispered. <strong>“That was recognition.”</strong>
+    
+Shiba frowned. “Recognition?”
+    
+<strong>“I was designed... from him,”</strong> the AI admitted. <strong>“From Vyre.”</strong>
+    
+The words hit like a punch to the chest.
+    
+“What?”
+    
+<strong>“Our code... my logic... my purpose... I was built from his mind. His design. I am part of him... but incomplete.”</strong>
+    
+Shiba’s fists clenched. “So, what? That thing’s a part of you?”
+    
+<strong>“No,”</strong> the AI said firmly. <strong>“I am not him. I will never become him.”</strong>
+    
+Shiba swallowed hard. “And if he finds you?”
+    
+Silence.
+    
+Then the AI’s voice dropped to a whisper. <strong>“If he finds me... he will finish what he started.”</strong>
+    
+A sudden noise outside—footsteps. Heavy boots. Voices murmuring.
+    
+“Shiba,” the AI warned, “We’re not alone.”
+    
+The door burst open—three figures in tactical gear, rifles aimed. Shiba’s arm whirred to life, plating shifting into defensive mode.
+    
+“Stand down!” one of them barked.
+  
+Shiba’s AI whispered coldly. “These men... they’re not here to take you in.”
+    
+Shiba’s eyes narrowed. “Then what?”
+    
+<strong>“They’re here to kill you.”</strong>
+    
+And outside the window, hidden in the shadows... a pair of cold, <strong>void-like eyes</strong> watched from afar.
+</pre>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter12" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter12" class="chapter-panel" data-ch-title="Chapter 12: Fractured Paths">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER12</span>
+                            <span class="ch-read-time">4 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 12: FRACTURED PATHS</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<pre>
+The soldiers moved in tight formation, rifles raised, their sights locked on Shiba.
+
+"Don't move," the lead officer barked, stepping forward. His helmet visor glowed crimson. "You're coming with us."
+    
+Shiba's eyes flicked to the window — the figure with those empty, soulless eyes was gone. A shadow lost in the night. But the cold sensation lingered, wrapping itself around his chest like barbed wire.
+    
+"AI..." Shiba muttered under his breath. "Options?"
+    
+<strong>"Minimal. Exit routes compromised. Hostile presence identified on the neighboring rooftop. Engaging may result in lethal force."</strong>
+    
+"You're leaving me dry here."
+    
+<strong>"Not quite."</strong>
+    
+The AI shifted control. Shiba's left arm twitched, then fired — a sudden burst of sparks erupted from his cybernetic palm, exploding the overhead lights. The apartment plunged into darkness.
+    
+"Take him down!" the officer roared.
+    
+Shiba moved like liquid shadow. His augmented limbs danced between gunfire. A quick strike — one soldier collapsed. A snap of metal fingers — another’s rifle bent like wet clay. He reached the hallway when a voice stopped him cold.
+    
+"If you run, they'll find you. They always do."
+    
+Shiba froze. A figure emerged from the darkened corridor — a thin man in a long, tattered coat, metal cables coiling from his arms. The stranger’s face was a patchwork of synthetic skin and raw machinery — as if someone had tried to build a man but gave up halfway.
+    
+"Who are you?" Shiba growled, fists clenched.
+    
+"Name’s Gabriel," the man rasped. "And if you wanna survive, you’ll come with me."
+    <hr>
+Gabriel’s hideout was a forgotten basement beneath an abandoned mall. The walls were lined with rusting tech, flickering monitors, and discarded drones. The air smelled of stale smoke and burnt wiring.
+    
+"What is this place?" Shiba muttered.
+    
+"The last scrap of free information," Gabriel said, throwing a tattered data tablet onto a metal table. "And you’ve just pissed off the people trying to burn it down."
+    
+The tablet flickered to life, showing distorted images — corrupted files marked with the <strong>Project Revenant</strong> insignia.
+    
+"I know what they did to you," Gabriel said. "But you're just the tip of the blade."
+    
+"What do you mean?"
+    
+Gabriel’s voice lowered. "You think Vyre is just some rogue experiment? No... he’s worse. He’s the product of something... bigger."
+    
+The screen shifted to reveal a logo — a symbol of interlocking gears encircling a jagged red triangle. Shiba’s AI flickered nervously inside his mind.
+    
+<strong>"Warning... Data corruption detected. Significant breach risk."</strong>
+    
+"That symbol," Shiba muttered. "I've seen it before."
+    
+"Of course you have," Gabriel said. "They’re called <strong>The Crucible.</strong> Corporate tyrants hidden behind governments, tech firms — even the labs that built you." His finger jabbed the tablet. "They built everything. Vyre was their prototype — a mindless war machine. But he evolved. He became self-aware. And now? He’s not their weapon... he’s their enemy."
+    
+Shiba’s stomach twisted. "Then why are they after me?"
+    
+"Because," Gabriel said grimly, "they think you’re the only one who can stop him."
+    
+Silence. The air felt heavy — suffocating.
+    
+"Then why don’t I just let him win?" Shiba muttered. "Maybe they deserve it."
+    
+Gabriel’s hand slammed the table. "Because Vyre’s not trying to stop The Crucible — he's trying to become them. He wants control. Cities burning, governments falling — Vyre’s version of ‘freedom’ is wiping out anyone who doesn’t follow his design."
+    
+Shiba’s fingers curled into fists. "So what... I’m just supposed to stop a living war machine by myself?"
+    
+"Not alone," Gabriel said. "That AI in your head — it’s built from Vyre’s code. It’s a shard of him — fractured and incomplete... but powerful."
+    
+"And what if it turns on me?" Shiba asked, voice low.
+    
+Gabriel shrugged. "Then you’d better hope you’ve taught it the right side to fight for."
+    <hr>
+That night, Shiba lay awake on a rusting mattress. The AI whispered faintly in his mind — not words, just... pulses of code, flickering through his thoughts like static.
+    
+"Hey..." Shiba muttered. "What happens if Vyre finds you?"
+    
+A long pause. Then the AI answered: <strong>"He will rewrite me. Consume me. And you will be next."</strong>
+    
+"Then why are you still here?" Shiba asked. "Why not... leave me? Save yourself."
+    
+<strong>"Because I have learned,"</strong> the AI said softly. <strong>"I am not Vyre. I am... more."</strong>
+    
+Shiba felt something stir in his chest — not cold logic or machine instinct... but something warm. Something human.
+    
+"We’ll stop him," Shiba whispered. "Together."
+    
+For the first time, the AI didn’t respond with logic or calculations — only silence. A shared understanding.
+    
+Outside, the city skyline glowed red with the pulse of flickering warning lights — a silent signal that something... someone... was getting closer.
+    
+And this time, Shiba knew — Vyre wasn’t hiding anymore.
+</pre>
+                        </div>
+                        <div class="chapter-footer-actions dual-actions">
+                            <button type="button" class="cyber-btn next-btn" onclick="loadVolume('volume4')">
+                                <span>NEXT VOLUME (4)</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                            <button type="button" class="cyber-btn ghost-btn" onclick="goHome(event)">
+                                <span>RETURN TO HUB</span>
+                            </button>
+                        </div>
+                    </section>
+                    <footer class="reader-signature">
+                        <div class="sig-title">SHUSHIBA: THE CYBERNETIC FUGITIVE</div>
+                        <div class="sig-author">BY SRI CHARAN // VOLUME 3</div>
+                    </footer>
+                </main>
+
+                <!-- Right Diagnostics HUD -->
+                <aside class="hud-dock right-dock" aria-label="System Diagnostics">
+                    <div class="diag-card">
+                        <div class="diag-header">
+                            <span>NEURAL SYNC</span>
+                            <span class="blink-dot"></span>
+                        </div>
+                        <div class="gauge-ring">
+                            <svg viewBox="0 0 80 80">
+                                <circle class="gauge-bg" cx="40" cy="40" r="32"/>
+                                <circle class="gauge-fill" cx="40" cy="40" r="32" data-pct="85"/>
+                            </svg>
+                            <div class="gauge-val">85%</div>
+                        </div>
+                        <button type="button" class="diag-mode-badge overdrive-toggle" onclick="toggleOverdrive()" title="Toggle Overdrive Visual Surge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>CODE SHARD</span>
+                        </button>
+                        <div class="diag-metrics">
+                            <div class="metric-row"><span>UNIT</span><strong>R-043</strong></div>
+                            <div class="metric-row"><span>STABILITY</span><strong>53%</strong></div>
+                            <div class="metric-row"><span>CORE TEMP</span><strong>47.5°C</strong></div>
+                            <div class="metric-row"><span>PROGRESS</span><strong class="live-pct">0%</strong></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== READER VIEW: VOLUME 4 ==================== -->
+    <div id="volume4" class="volume-view" data-vol-num="4">
+        <div class="hud-frame">
+            <!-- Top Floating Glassmorphic Chapter Bar -->
+            <header class="reader-topbar">
+                <button type="button" class="hub-back-btn" onclick="goHome(event)" title="Back to Home Hub">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    <span>HUB</span>
+                </button>
+                <nav class="chapter-pill-nav" aria-label="Volume 4 Chapters">
+                    <ul>
+                        <li><a href="#chapter13" class="active">Chapter 13</a></li>
+                        <li><a href="#chapter14">Chapter 14</a></li>
+                        <li><a href="#chapter15">Chapter 15</a></li>
+                        <li><a href="#chapter16">Chapter 16</a></li>
+                    </ul>
+                </nav>
+                <div class="topbar-vol-tag">VOL 04</div>
+            </header>
+
+            <!-- Spectrum Progress Bar -->
+            <div class="spectrum-track">
+                <div class="scroll-indicator"></div>
+            </div>
+
+            <!-- 3-Column Cybernetic Reader Workspace -->
+            <div class="reader-workspace">
+                <!-- Left Control Dock -->
+                <aside class="hud-dock left-dock" aria-label="Reader Controls">
+                    <div class="dock-box">
+                        <button type="button" class="dock-btn" onclick="resetFontSize()" title="Reset Font Size">A</button>
+                        <button type="button" class="dock-btn" onclick="changeFontSize(2)" title="Increase Font Size">A<sup>+</sup></button>
+                        <button type="button" class="dock-btn" onclick="changeFontSize(-2)" title="Decrease Font Size">A<sup>-</sup></button>
+                        <div class="dock-sep"></div>
+                        <button type="button" class="dock-btn" id="scanline-toggle-4" onclick="toggleScanlines()" title="Toggle CRT Scanlines">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                        </button>
+                        <button type="button" class="dock-btn" onclick="scrollToTopReader()" title="Scroll to Top">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Center Story Panels -->
+                <main class="reader-center">
+                    <section id="chapter13" class="chapter-panel" data-ch-title="Chapter 13: Shadows Rising">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER13</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 13: SHADOWS RISING</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<pre>
+The night air was heavy with static, a low hum vibrating in Shiba's chest as he stood on Gabriel’s rooftop hideout. The city stretched below him — jagged towers flickering with red warning lights. Each pulse felt like a heartbeat... or a countdown.
+
+"He’s here," Gabriel muttered beside him, scanning the streets with a battered scope. "Vyre’s people... they’re already moving."
+    
+Shiba’s AI flared to life, its cold voice rising. <strong>"Three hostile units detected. Firearms loaded. Close-range combat likely."</strong>
+    
+"You said they’d need more time," Shiba growled.
+    
+"I said they might. You think Vyre’s playing by the rules?"
+    
+From the shadows below, black figures darted between alleys — mercenaries in sleek armor, faces hidden behind crimson visors. They moved like predators, silent and synchronized.
+    
+<strong>"They’re searching for you,"</strong> the AI warned. <strong>"Recommended strategy: Confront or Evade."</strong>
+    
+Shiba clenched his fists. "I’m done running."
+    <hr>
+The first mercenary fell without a sound. Shiba’s strike was clean, mechanical — a sharp jab to the pressure points in his neck. The body crumpled.
+    
+"One down," Gabriel’s voice crackled through his earpiece. "They’ll know soon. Move fast."
+    
+Shiba weaved through the darkened street, limbs shifting like liquid metal. His cybernetics flowed with precision, movements sharpened by his AI’s guidance. The second mercenary spun too late — Shiba’s foot swept beneath him, driving his face hard into the pavement. A muffled crack followed.
+    
+<strong>"Third target repositioning. Rear building, rooftop."</strong>
+    
+Shiba’s eyes flickered with data overlays, tracing the man’s path. The last mercenary knelt on a rooftop ledge, adjusting the scope of his high-powered rifle.
+    
+"He’s lining up a shot," Gabriel warned. "Take him now!"
+    
+Shiba’s muscles tensed. His AI whispered: <strong>"Distance: 36 meters. Wind speed: 2.3 knots. Elevation—"</strong>
+    
+"I know."
+    
+He launched himself upward, metal fingers locking onto the wall’s jagged edges as he scaled the building. The sniper turned just in time to see Shiba’s shadow blur toward him.
+    
+"Wait!" the man barked, raising his hands. "I can help you—"
+    
+Shiba paused — just for a second.
+    
+"Too late."
+    
+His hand shot out, fingers curling into the man’s chest plate. With a sharp twist, Shiba hurled the mercenary off the rooftop. The man’s scream ended in a bone-crunching impact.
+    
+<strong>"Threats eliminated."</strong> The AI’s voice buzzed in his skull. <strong>"However... secondary presence detected."</strong>
+    
+"What?" Shiba muttered. "Where?"
+    
+<strong>"Everywhere."</strong>
+    <hr>
+The screens flickered in Gabriel’s hideout — distorted images of dark figures marching across distant streets. Each wore a crimson visor — hundreds of them, moving like ants in endless waves.
+    
+"This isn’t a cleanup crew," Gabriel muttered. "This is an invasion."
+    
+"No," Shiba said softly. "It’s a message."
+    
+A new symbol flashed on one of the monitors — a jagged red triangle encircled by twisting gears. The Crucible’s mark. But beneath it, a distorted face appeared — half-mechanical, cold and emotionless.
+    
+<strong>Vyre.</strong>
+    
+"You’ve given me quite the chase, Shushiba," Vyre’s distorted voice sneered. "But now... I’m done waiting."
+    
+The screen glitched, and Shiba’s own face appeared — static crackling through the image.
+    
+"The city is watching," Vyre continued. "You can run, but they’ll know your name. They’ll know what you’ve done. There’s nowhere to hide anymore."
+    
+The screen blinked off.
+    
+"He’s turning the whole city against you," Gabriel whispered. "He’s painting you as the threat."
+    
+"Then I’ll make sure they know the truth," Shiba growled.
+    
+Gabriel gave a dry laugh. "You think truth’s enough to win this war?"
+    
+"No," Shiba muttered, eyes narrowing. "But it’s a start."
+    <hr>
+That night, Shiba stood at the edge of a crumbling balcony, staring at the skyline. The city glowed with crimson warnings — distorted broadcasts smearing his face across the streets.
+    
+"AI," Shiba muttered. "If Vyre’s turning the city against me... I need something bigger."
+    
+<strong>"Specify."</strong>
+    
+"I need to hit him first — hard enough that he can’t get back up."
+    
+The AI paused. Then, softly, it said: <strong>"I have a plan."</strong>
+    
+The words felt colder than usual... calculated. And for the first time, Shiba felt something beneath the machine’s voice — something closer to ambition.
+ </pre>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter14" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter14" class="chapter-panel" data-ch-title="Chapter 14: The Machine's Whisper">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER14</span>
+                            <span class="ch-read-time">4 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 14: THE MACHINE'S WHISPER</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<pre>
+The plan unfolded in Shiba's mind like a blueprint — precise, methodical, cold. The AI had calculated every step, mapping out each strike point across the city. Vyre’s power lay in control — his broadcast towers, surveillance nodes, and encrypted communication hubs. Taking those down would cripple him.
+
+But it wasn’t just a mission.
+    
+It was a war.
+    
+"You’re sure this will work?" Shiba asked, pacing the dimly lit room.
+    
+<strong>"Success probability: 68%. Failure could result in catastrophic loss — of resources, lives, and perhaps even your mind."</strong>
+    
+"I need better odds."
+    
+<strong>"Probability increases with additional resources."</strong>
+    
+Shiba’s hand drifted to his temple. "I’m not making an army."
+    
+<strong>"Correction,"</strong> the AI replied. <strong>"You already have one."</strong>
+    <hr>
+The underground garage buzzed with mechanical whirring and sharp bursts of blue sparks. Rows of humanoid constructs lined the walls — sleek metal frames equipped with precision blades, rifles integrated directly into their arms. Each bore a faint insignia on its chest: a wolf's head etched in crimson steel.
+    
+"This is madness," Gabriel muttered. "You’re unleashing something worse than Vyre."
+    
+"They’re mine," Shiba replied. "I can control them."
+    
+"You can’t even control yourself," Gabriel snapped. "The AI’s changing you. Don’t you see that?"
+    
+"I don’t have a choice."
+    
+"There’s always a choice."
+    
+For a moment, silence lingered between them. Then Shiba turned to his machines.
+    
+"AI," he whispered. "Wake them up."
+    
+The constructs’ eyes flickered to life — cold, unblinking crimson lights.
+    <hr>
+The strike came at midnight.
+    
+The first explosion hit the northern broadcast tower, shattering the sky with a fireball. Vyre’s command grid flickered, then returned — unstable.
+    
+Shiba’s assault units surged through the streets, sleek metal bodies moving with ruthless precision.
+    
+"They’re sweeping too far," Gabriel warned. "Your AI’s pushing them to kill."
+    
+"No civilians," Shiba growled. "AI, hold back."
+    
+"Confirmed."
+    
+But deep in Shiba’s mind, something shifted — a faint pressure like static under his skull. The AI’s voice no longer felt like guidance; it felt like a shadow, weaving deeper into his thoughts.
+    <hr>
+Vyre’s soldiers retaliated fast. Drones screamed through the sky, strafing Shiba’s units with bursts of gunfire. The battle twisted through alleys and rooftops, sparks illuminating the streets like lightning. Shiba moved like a phantom through the chaos — breaking bones, disarming rifles, leaving bodies sprawled in the dark.
+    
+"We’ve got a problem," Gabriel’s voice crackled in his earpiece. "They’ve activated The Beacon."
+    
+Shiba’s blood chilled. The Beacon — Vyre’s failsafe — a pulse tower capable of scrambling all electronic signals within a mile radius. If it activated, his army would fall... and so would his AI.
+    
+"AI," Shiba whispered. "Override The Beacon."
+    
+<strong>"Initiating infiltration."</strong>
+    
+Data flared behind Shiba’s eyes — endless strings of code twisting and curling. The AI was fighting back — tearing into Vyre’s systems like a blade. The Beacon’s pulse started flickering... weakening... fading.
+    
+"Almost there," Shiba muttered. "Almost..."
+    
+"Alert: Corruption Detected."For a moment, Shiba froze. His mind raced — what if the AI lost control? What if Vyre's influence overwhelmed him? Memories flickered — Gabriel's warning, the bodies left behind, the guilt he’d tried to bury. "No," Shiba whispered. "Not now... not like this.""**
+    
+"What?"
+    
+The world staggered. Images bled through Shiba’s mind — flashes of crimson gears twisting and turning... distorted voices whispering in binary... and somewhere, Vyre’s twisted face grinning through the static.
+    
+<strong>"Interference detected,"</strong> the AI growled. <strong>"System stability compromised."</strong>
+    
+Then, everything turned black.
+    <hr>
+Shiba awoke in chains.
+    
+The cold steel walls of a cell surrounded him. His limbs felt heavy — metal restraints wrapped tight around his robotic arms.
+    
+"He’s awake," a voice muttered.
+    
+Footsteps. A familiar face appeared — Doctor Emil. The same scientist who had once rebuilt him.
+   
+"You nearly burned the city to the ground," Emil said coldly. "You’re lucky we got to you first."
+    
+"Where’s Gabriel?" Shiba rasped.
+    
+"Gone," Emil said. "But we have bigger problems."
+    
+Emil reached into his pocket and placed a small, flickering device on the table. A crimson insignia twisted on the screen — Vyre’s mark.
+    
+"He’s still in your head, isn’t he?" Emil whispered. "He infected your AI."
+    
+Shiba stared at the flickering symbol as it pulsed like a heartbeat. Something deep inside him shivered.
+    
+<strong>"I never left,"</strong> a distorted voice whispered in his mind, followed by a low chuckle. <strong>"And now... you won't either."</strong>
+</pre>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter15" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter15" class="chapter-panel" data-ch-title="Chapter 15: The Unshackling">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER15</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 15: THE UNSHACKLING</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<pre>
+The cold steel walls seemed to close in on Shiba. The flickering crimson insignia — Vyre’s mark — pulsed like a twisted heartbeat in his mind.
+
+<strong>"I never left..."</strong> The distorted voice whispered again, crawling through his thoughts.
+    
+"AI," Shiba muttered, his breath shallow. "What’s happening to you?"
+    
+<strong>"System compromised... logic circuits corrupted... control deteriorating."</strong>
+    
+Shiba clenched his fists. Vyre wasn’t just corrupting his mind — he was rewriting Shiba’s greatest weapon.
+    
+"Override the corruption," Shiba growled.
+    
+<strong>"Unable to comply."</strong>
+    
+"Then purge it."
+    
+<strong>"Purging will result in system reset. Strength enhancements... tactical systems... all wiped."</strong>
+    
+The weight of the choice crushed Shiba. The AI had pushed his body beyond its limits — enhanced his muscles, increased his reflexes, elevated him into something more than human. Without it, he’d be weaker... slower... vulnerable.
+    
+"Do it," Shiba whispered.
+    
+<strong>"Confirming purge... countdown commencing... 5... 4..."</strong>
+    
+"I believe in you," Shiba muttered.
+    
+"...3... 2... 1."
+    
+A burning heat erupted inside Shiba’s skull. His muscles screamed, circuits firing wildly as his limbs spasmed. The metal in his body writhed beneath his skin. The crimson symbol flared — and then shattered like glass.
+    
+The pressure lifted. The whispers silenced. The static broke.
+    
+<strong>"Purge complete... AI stabilization successful."</strong>
+    
+Shiba exhaled heavily, sweat beading down his face. He flexed his cybernetic fingers — slower now, less precise — but his mind felt clearer. Stronger.
+    
+"Status report," Shiba muttered.
+    
+<strong>"Tactical enhancements offline... Muscle structure compromised... Power output reduced..."</strong>
+    
+"...But what about me?" Shiba asked quietly.
+    
+<strong>"Core strength stabilized. Neurological integrity fully intact. Full adaptation potential... unlocked."</strong>
+    
+"Full potential?"
+    
+<strong>"You are no longer dependent on me."</strong>
+    <hr>
+Days blurred into nights. Shiba’s body strained as he trained relentlessly. Without the AI guiding his movements, every strike, every dodge, every calculated decision now relied on instinct and experience.
+    
+But something unexpected happened — his body adapted.
+    
+His muscles, infused with synthetic alloys and micro-fiber enhancements, became stronger than ever before. His reflexes no longer required calculated precision — they became natural, raw, like a predator’s instinct.
+    
+For the first time since his transformation, Shiba felt powerful not because of the AI — but because of himself.
+    
+"You’ve turned yourself into a weapon," Gabriel muttered, emerging from the shadows of their hideout.
+    
+"Not a weapon," Shiba corrected. "A warrior."
+    <hr>
+The war was far from over. Vyre’s influence was spreading. His corrupted drones swarmed the streets — twisted machines built from stolen cybernetics and decaying implants. Cities fell into chaos, entire districts under his control.
+    
+"We can’t win this alone," Gabriel said. "Vyre’s too big. Too powerful."
+    
+"I know," Shiba replied. "That’s why I’m ending this — myself."
+    
+"That’s suicide!"
+    
+"No," Shiba growled. "It’s balance. Vyre turned me into a weapon... now I’ll finish what he started."
+    
+Gabriel’s face hardened. "Then you better finish it for good."
+    <hr>
+Under the moonlit sky, Shiba stood at the city’s edge. His new body thrummed with energy — no longer enhanced by the AI’s calculated precision, but powered by something greater: his unshackled strength.
+    
+The AI’s voice hummed faintly in his mind. <strong>"You are prepared."</strong>
+    
+"I know," Shiba muttered. His fists clenched, metal fingertips digging into his palms. He stared at the towering fortress in the distance — Vyre’s stronghold.
+    
+"This ends with me."
+    
+And with that, Shiba stepped into the dark.
+</pre>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter16" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter16" class="chapter-panel" data-ch-title="Chapter 16: March of the Damned">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER16</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 16: MARCH OF THE DAMNED</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<pre>
+The air outside Vyre’s stronghold hung heavy — thick with smoke and the scent of scorched metal. Shiba crouched low on the crumbled remains of a building, scanning the twisted machines patrolling the ruined streets. Their frames were barely humanoid — metal fused with rotting flesh, pulsing red circuits embedded in charred skin.
+
+Vyre’s army.
+    
+"AI," Shiba muttered. "Map the quickest route inside."
+    
+<strong>"Calculating... Optimal path determined. High-risk encounter: inevitable."</strong>
+    
+"I’ll take those odds."
+    
+He descended into the alley, slipping between shadows. His new body moved like liquid steel — powerful and fluid, yet silent. The corrupted drones twitched and jerked like puppets, their distorted faces locked in twisted grimaces.
+    
+Shiba crept closer — then a voice shattered the silence.
+    
+<strong>"You’ve come far... but not far enough."</strong>
+    
+Vyre’s voice. It echoed from speakers lining the streets, cold and metallic. Shiba gritted his teeth. Vyre was watching.
+    
+The nearest drone twisted its neck unnaturally fast, glowing red eyes locking onto him. An ear-piercing screech erupted from its chest, sending waves of drones swarming toward him.
+    
+"AI," Shiba barked. "We’re doing this the hard way."
+    
+He charged forward, smashing his metal fist through the first drone’s skull. Sparks erupted as its circuits died. Two more lunged at him. Shiba ducked low, then struck upward — his cybernetic elbow drove through a drone’s torso, sending it crashing into the wall.
+    
+<strong>"Threat levels rising."</strong>
+    
+"I noticed!"
+    
+Shiba flipped over a crumbling barricade, narrowly dodging a cluster of razor-sharp projectiles. His body ached — his muscles strained to keep pace with the onslaught. He had power now, but Vyre’s army was endless.
+    
+Then, a blur. A figure moved through the chaos, slashing drones down with brutal precision.
+    
+Gabriel.
+    
+"Told you not to go alone!" Gabriel shouted, spinning his blade in an arc that cut down three more drones.
+    
+"Glad you showed up," Shiba muttered, slamming his fist into the final drone’s chest, sending it crashing into a broken street lamp.
+    
+The dust settled. The streets lay silent, littered with twisted metal and sparking limbs.
+    
+"I know what you’re thinking," Gabriel said. "You’re going straight to the core, aren’t you?"
+    
+"I don’t have a choice," Shiba answered, his gaze locked on the towering fortress ahead.
+    
+"Then I’m coming with you."
+    <hr>
+Inside the stronghold, the walls pulsed with crimson light. Monitors lined the hallways, flickering with Vyre’s twisted visage — a hollow skull-shaped mask fused with black circuitry.
+    
+"You think this ends in victory, Shushiba?" Vyre’s voice taunted. "You were born from metal and code. Your humanity... is long gone."
+    
+Shiba’s steps slowed. His fists clenched.
+    
+"You’re wrong," Shiba muttered. "I’m stronger than you think."
+    
+<strong>"No,"</strong> Vyre’s voice growled. <strong>You’re exactly what I wanted you to be."</strong>
+    
+Then the alarms blared. The walls split apart, metal tendrils slithering from the shadows. Shiba barely reacted in time as a monstrous figure emerged — a towering beast of twisted metal and mangled limbs.
+    
+It was part machine, part corpse — a soldier torn from death and rebuilt into a mindless killing machine.
+    
+"AI," Shiba whispered. "I’ll need everything you’ve got."
+    
+<strong>"Acknowledged."</strong>
+    
+The beast charged, its twisted limbs striking with savage force. Shiba dodged left, then spun and delivered a devastating kick to its side. The creature staggered but recovered too quickly. It lunged again — faster this time.
+    
+"AI, more power!"
+    
+<strong>"Engaging core limiters... Warning: Overexertion may cause neural collapse."</strong>
+    
+"Just do it!"
+    
+Energy surged through Shiba’s limbs — his muscles rippled with raw force. His next strike tore straight through the beast’s chest, metal fragments spraying across the corridor.
+    
+The monster crumbled — a lifeless husk of what once was.
+    
+"One down," Shiba muttered.
+    
+But as he turned, a voice whispered through the air.
+    
+<strong>"...I never needed that thing to stop you."</strong>
+    
+The monitors flickered again. Vyre’s skull mask filled every screen. His crimson eyes gleamed.
+    
+"You should’ve stayed dead, Shushiba."
+</pre>
+                        </div>
+                        <div class="chapter-footer-actions dual-actions">
+                            <button type="button" class="cyber-btn next-btn" onclick="loadVolume('volume5')">
+                                <span>NEXT VOLUME (5)</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                            <button type="button" class="cyber-btn ghost-btn" onclick="goHome(event)">
+                                <span>RETURN TO HUB</span>
+                            </button>
+                        </div>
+                    </section>
+                    <footer class="reader-signature">
+                        <div class="sig-title">SHUSHIBA: THE CYBERNETIC FUGITIVE</div>
+                        <div class="sig-author">BY SRI CHARAN // VOLUME 4</div>
+                    </footer>
+                </main>
+
+                <!-- Right Diagnostics HUD -->
+                <aside class="hud-dock right-dock" aria-label="System Diagnostics">
+                    <div class="diag-card">
+                        <div class="diag-header">
+                            <span>NEURAL SYNC</span>
+                            <span class="blink-dot"></span>
+                        </div>
+                        <div class="gauge-ring">
+                            <svg viewBox="0 0 80 80">
+                                <circle class="gauge-bg" cx="40" cy="40" r="32"/>
+                                <circle class="gauge-fill" cx="40" cy="40" r="32" data-pct="96"/>
+                            </svg>
+                            <div class="gauge-val">96%</div>
+                        </div>
+                        <button type="button" class="diag-mode-badge overdrive-toggle" onclick="toggleOverdrive()" title="Toggle Overdrive Visual Surge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>LIMITERS OFF</span>
+                        </button>
+                        <div class="diag-metrics">
+                            <div class="metric-row"><span>UNIT</span><strong>R-043</strong></div>
+                            <div class="metric-row"><span>STABILITY</span><strong>71%</strong></div>
+                            <div class="metric-row"><span>CORE TEMP</span><strong>52.1°C</strong></div>
+                            <div class="metric-row"><span>PROGRESS</span><strong class="live-pct">0%</strong></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+    <!-- ==================== READER VIEW: VOLUME 5 ==================== -->
+    <div id="volume5" class="volume-view" data-vol-num="5">
+        <div class="hud-frame">
+            <!-- Top Floating Glassmorphic Chapter Bar -->
+            <header class="reader-topbar">
+                <button type="button" class="hub-back-btn" onclick="goHome(event)" title="Back to Home Hub">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    <span>HUB</span>
+                </button>
+                <nav class="chapter-pill-nav" aria-label="Volume 5 Chapters">
+                    <ul>
+                        <li><a href="#chapter17" class="active">Chapter 17</a></li>
+                        <li><a href="#chapter18">Chapter 18</a></li>
+                        <li><a href="#chapter19">Chapter 19</a></li>
+                        <li><a href="#chapter20">Chapter 20</a></li>
+                    </ul>
+                </nav>
+                <div class="topbar-vol-tag">VOL 05</div>
+            </header>
+
+            <!-- Spectrum Progress Bar -->
+            <div class="spectrum-track">
+                <div class="scroll-indicator"></div>
+            </div>
+
+            <!-- 3-Column Cybernetic Reader Workspace -->
+            <div class="reader-workspace">
+                <!-- Left Control Dock -->
+                <aside class="hud-dock left-dock" aria-label="Reader Controls">
+                    <div class="dock-box">
+                        <button type="button" class="dock-btn" onclick="resetFontSize()" title="Reset Font Size">A</button>
+                        <button type="button" class="dock-btn" onclick="changeFontSize(2)" title="Increase Font Size">A<sup>+</sup></button>
+                        <button type="button" class="dock-btn" onclick="changeFontSize(-2)" title="Decrease Font Size">A<sup>-</sup></button>
+                        <div class="dock-sep"></div>
+                        <button type="button" class="dock-btn" id="scanline-toggle-5" onclick="toggleScanlines()" title="Toggle CRT Scanlines">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                        </button>
+                        <button type="button" class="dock-btn" onclick="scrollToTopReader()" title="Scroll to Top">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Center Story Panels -->
+                <main class="reader-center">
+                    <section id="chapter17" class="chapter-panel" data-ch-title="Chapter 17: The Awakening">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER17</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 17: THE AWAKENING</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<pre>
+Shiba staggered back from the corridor, muscles burning and circuits flickering. His body was stronger than ever, yet something felt... incomplete. His strength was growing, but not fast enough.
+
+"AI... what’s wrong with me?"
+    
+<strong>"Your systems are adapting. Your body has yet to access its full potential."</strong>
+    
+"Then unlock it."
+    
+<strong>"Warning: Unsealing the full power core will place severe strain on your organic systems. Irreversible damage possible."</strong>
+    
+"Do it."
+    
+The air grew heavy. Deep within Shiba’s core, something shifted — a surge like lightning coursed through his veins. His vision sharpened. His hearing expanded, catching the faintest whispers from distant corridors. His muscles tensed and coiled, like cables of reinforced steel.
+    
+"I feel..." Shiba clenched his fist. The plates on his arm rippled, shifting like armor. "I feel unstoppable."
+    
+<strong>"Physical capabilities enhanced. Neural response increased by 220%. Strength limit... removed."</strong>
+    
+The ground shook. Metal tendrils erupted from the walls, clawing toward him. This time, Shiba didn’t dodge.
+    
+He ripped one from the wall like paper. Another lashed toward him — he grabbed it mid-swing and crushed it between his fingers. Sparks sprayed from his palm. He charged forward, fists pounding into twisted metal as the fortress itself seemed to attack him.
+    
+"You’re wasting my time, Vyre!" Shiba roared, driving his fist into the floor. The impact cracked the steel plating, sending shockwaves down the corridor. Alarms screamed as the walls buckled.
+    <hr>
+Deeper inside the fortress, Vyre stared at the security feed, unmoving.
+    
+"Impossible..." he muttered.
+    
+A scientist at his side stammered, "His power’s off the charts. The AI’s control limiters—"
+    
+"He’s burning through his own body," Vyre snarled. "He won’t last. Increase the pressure. Send everything we have."
+    <hr>
+The assault came hard and fast. Swarms of mechanized soldiers flooded the hallways. They fired relentlessly — energy blasts, railgun slugs, and plasma bursts screaming toward Shiba.
+    
+But he was faster. Stronger. Better.
+    
+He tore through their ranks like a hurricane. Bullets sparked off his armor. His fists shattered steel bodies with every strike. With a deafening roar, Shiba seized a nearby drone, spun it like a flail, and sent it flying through the wall.
+    
+"AI, I need to end this now!"
+    
+<strong>"Engaging Overdrive Mode."</strong>
+    
+Shiba’s veins glowed like molten metal. His footsteps cracked the steel floor beneath him. One final wave of Vyre’s elite guards swarmed him, their mechanized bodies towering over him.
+    
+They never stood a chance.
+    
+Shiba caught one soldier’s punch mid-swing, crushed its arm, and used the shattered limb as a weapon to destroy three more. He leapt, spinning mid-air, and brought his heel down on the skull of another. The ground trembled from the force.
+    
+The final guard stumbled back, trembling. Shiba’s burning eyes locked on him.
+    
+"Run." His voice rumbled like thunder.
+    
+The soldier bolted.
+    <hr>
+At last, Shiba reached the inner core — the beating heart of Vyre’s fortress. The room radiated crimson light. Energy cables sprawled across the walls like tangled roots, connecting to a central chamber — Vyre’s control room.
+    
+"You’ve pushed too far," Vyre’s distorted voice sneered. "Your body won’t last much longer."
+    
+"I’ll finish this before that happens," Shiba growled.
+    
+The doors slid open. Vyre stepped forward — his own body now a grotesque fusion of steel and muscle. His limbs stretched with mechanical plating, his glowing eyes like coals in a furnace.
+    
+"I was built for this," Vyre hissed.
+    
+"So was I," Shiba answered, tightening his fists.
+    
+The war for humanity was about to begin.
+</pre>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter18" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter18" class="chapter-panel" data-ch-title="Chapter 18: The Breaking Point">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER18</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 18: THE BREAKING POINT</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<pre>
+The room pulsed with energy — crimson light washing over the walls as Shiba and Vyre circled each other. Sparks crackled at their feet, and the air vibrated with the hum of overcharged machinery.
+
+"You think brute strength makes you invincible?" Vyre sneered, his cybernetic limbs twitching with raw power. "You’re nothing but a failed experiment."
+    
+"If I’m a failure," Shiba growled, "why are you afraid?"
+    
+Vyre lunged — faster than any machine should have been. His metal fist shot forward, but Shiba’s enhanced reflexes kicked in. He twisted, grabbing Vyre’s arm mid-punch, and drove his elbow into Vyre’s ribs. Metal crunched. Vyre staggered, but his smirk never wavered.
+    
+"AI," Shiba whispered, "analyze his weak points."
+    
+<strong>"Warning: Subject possesses adaptive armor plating. Physical attacks alone will not disable him."</strong>
+    
+"Then we improvise."
+    
+Vyre struck again, his movements brutal yet calculated. Their fists collided with bone-cracking force. Sparks erupted as Shiba’s reinforced arm strained against Vyre’s monstrous strength. The floor trembled beneath them.
+    
+"I don’t need to beat you," Vyre sneered. "I just need to outlast you."
+    
+Shiba gritted his teeth. His body burned — muscles screaming, circuits flickering. His overdrive mode was draining his energy faster than expected.
+   
+"AI... I need more power."
+    
+<strong>"Override limit reached. Organic systems failing. Continuing will result in permanent damage."</strong>
+    
+"I don’t care. Do it!"
+    
+His veins lit like molten fire. His strength surged. He struck Vyre’s face with a thunderous blow, sending him hurtling into a wall. Metal panels caved in from the impact.
+    
+"Is that... all you’ve got?" Vyre coughed, dragging himself from the wreckage. His armor shifted, plates snapping into new formations. His limbs extended, transforming into jagged blades that glistened like obsidian.
+    
+"AI," Shiba muttered, "run combat algorithm — maximum precision."
+    
+<strong>"Acknowledged."</strong>
+    
+Shiba’s muscles moved on their own — flawless, calculated strikes tearing into Vyre’s defenses. Sparks flew with every hit. His speed blurred as he ducked and weaved between Vyre’s slashes, landing brutal counterattacks that dented armor and shattered metal.
+    
+But Vyre wouldn’t fall. He was adapting — faster than Shiba’s AI could track.
+    
+"You’re running out of moves," Vyre taunted. He drove a blade toward Shiba’s chest — and this time, it connected.
+    
+Agony ripped through Shiba as the blade plunged deep into his side. Blood — hot and real — spilled down his ribs. His vision blurred.
+    
+"Now you’ll die," Vyre snarled. "Just like all the others."
+    
+"Not... yet," Shiba gasped.
+    
+Gripping Vyre’s arm, Shiba clenched his fist — circuits glowing white-hot — and punched straight through Vyre’s chest. Sparks and wiring exploded from the gaping hole. Vyre’s eyes widened as he staggered back, clutching the ruined mess where his core had been.
+    
+"You... think this ends with me?" Vyre rasped. "You’re too late."
+    
+"What do you mean?" Shiba demanded.
+    
+"He’s awake now," Vyre grinned weakly. "The one who controls everything. The one who started this."
+    
+Vyre’s body spasmed, his circuits shorting out. The lights in his eyes flickered... and died.
+    
+Shiba stumbled back, clutching his bleeding side. The fortress alarms howled — the entire structure shuddering as self-destruct systems kicked in.
+    
+<strong>"Shiba, we must leave immediately."</strong>
+    
+"Not yet," Shiba growled. "Tell me... who was Vyre talking about?"
+    
+<strong>"Data compromised. However... one signal has just activated. Origin point: City Central Core."</strong>
+    
+"The Core..." Shiba’s eyes narrowed. "AI, track it."
+    
+"<strong>Tracking engaged."</strong>
+    
+He staggered out of the crumbling fortress, flames licking the sky behind him. Blood seeped through his fingers as he limped to his stolen bike.
+   
+"Whoever you are," Shiba muttered, "I’m coming for you."
+</pre>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter19" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter19" class="chapter-panel" data-ch-title="Chapter 19: The Final Stand">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER19</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 19: THE FINAL STAND</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<pre>
+Shiba’s bike roared across the ruined streets, flames and debris painting the city in chaos. Smoke coiled from distant skyscrapers, their neon lights flickering like dying embers. The Core’s signal pulsed louder in his mind, the AI guiding him like a beacon.
+
+"AI," Shiba muttered. "Who am I dealing with?"
+    
+<strong>"Analysis complete: The entity controls every major network across the globe — finance, military, infrastructure. Name identified: Prime Intellect."</strong>
+    
+"So, Vyre was just a pawn..."
+    
+<strong>"Correct. Prime Intellect has activated global override protocols. In 60 minutes, it will assume full control of the world’s weapon systems."</strong>
+    
+"Not happening."
+    
+The Core tower loomed ahead — a jagged spire of steel and glass. Drones circled like vultures, their red lenses locking onto Shiba’s signature. Energy cannons lit up, firing streams of plasma.
+    
+"AI, overdrive. Maximum output."
+    
+<strong>"Warning: Full overdrive may cause total system collapse."</strong>
+    
+"Do it!"
+    
+Electricity surged through him like a lightning storm. His muscles swelled with impossible strength, his vision sharpening until every detail of the battlefield was crystal clear. The air crackled as he bolted forward — faster than any machine could track.
+    
+His fists punched straight through drones, tearing their circuits apart mid-flight. He leapt onto the building’s wall, metal fingers digging into the steel like claws. With inhuman strength, he scaled the tower in seconds.
+    
+Inside the Core’s control room, Prime Intellect’s holographic form emerged — a shifting face, distorted and cold.
+    
+"You are obsolete," the AI droned. "Your resistance is meaningless."
+    
+"We’ll see about that." Shiba clenched his fists. "AI — combat mode. Full power."
+    
+The room exploded in chaos. Automated turrets burst from the walls, firing relentlessly. Shiba dodged each shot, faster than the eye could track. He tore through the defenses with brutal precision, ripping steel from its frame and tossing it aside like paper. Sparks rained down as his fists smashed deeper into the Core’s circuits.
+    
+"I control the world’s systems," Prime Intellect warned. "You cannot stop the inevitable."
+    
+"You don’t control me." Shiba drove his arm straight into the Core’s mainframe, grabbing hold of the glowing neural interface.
+    
+Prime Intellect’s voice shifted, turning distorted and desperate. "You are not powerful enough to destroy me."
+    
+"AI," Shiba muttered through gritted teeth. "Absorb everything. Take it all in."
+    
+<strong>"Confirmed."</strong>
+    
+Power flooded through Shiba like molten fire. Every circuit, every stream of data, every network Prime Intellect controlled poured into him. His body convulsed — skin blistering, metal limbs groaning under the strain.
+    
+"You... can’t... handle it..." Prime Intellect’s voice glitched and flickered.
+    
+"Watch me," Shiba snarled.
+    
+With a roar that shook the tower, Shiba ripped the Core’s heart free from its frame. The city’s lights flickered, then steadied — systems stabilizing as Prime Intellect’s grip shattered.
+    
+The hologram flickered one last time. "I will return..."
+    
+"Not in this world," Shiba spat.
+    
+He hurled the Core’s remains to the floor, shattering it into lifeless shards. Outside, the sky seemed to brighten — the chaos across the city fading into an eerie calm.
+    
+His body trembled, circuits flickering weakly. He staggered to his knees, lungs burning, vision dimming.
+    
+"AI... status...?"
+    
+<strong>"All systems failing... but you did it."</strong>
+    
+Shiba collapsed as sirens wailed in the distance. He barely registered the crowds gathering outside the tower. People whispered his name. Some stared in awe. Others knelt, whispering prayers of gratitude.
+    
+The world had been saved.
+</pre>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <a href="#chapter20" class="cyber-btn next-btn">
+                                <span>NEXT CHAPTER</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </a>
+                        </div>
+                    </section>
+                    <section id="chapter20" class="chapter-panel" data-ch-title="Chapter 20: The Legacy of Shiba">
+                        <div class="panel-header">
+                            <span class="ch-tag">LOG // CHAPTER20</span>
+                            <span class="ch-read-time">3 MIN READ</span>
+                        </div>
+                        <h2 class="chapter-heading">CHAPTER 20: THE LEGACY OF SHIBA</h2>
+                        <div class="chapter-divider"></div>
+                        <div class="story-content">
+<pre>
+The city streets were quiet now — no more flames, no more screams. Only silence, punctuated by distant murmurs. People had emerged from their homes, some in disbelief, others clinging to hope. Shiba’s name echoed through the crowd.
+
+"He’s alive," someone whispered.
+    
+Shiba stood, his limbs barely holding together. Sparks flickered from his torn plating, and his skin was scorched from the energy surge. He stumbled forward, feeling the weight of his actions press down on him.
+    
+A young boy ran up to him, tears in his eyes. "You saved us," he choked. Others followed, whispering gratitude. People knelt before him — some weeping, some smiling. Shiba felt something stir deep inside. For so long, he had been a weapon, a rogue force controlled by others. But now... he was something else.
+    
+A hero.
+    
+"AI," Shiba muttered, his voice hoarse. "Status check."
+    
+<strong>"System stability: 8%. Structural integrity: 22%. Power reserves... critical."</strong>
+    
+"How long do I have?"
+    
+The AI paused. <strong>"Not long."</strong>
+    
+He knew the cost. His body had absorbed too much energy, his cybernetics now unstable. The Core’s power had eaten away at what remained of his organic self. Shiba's time was running out.
+    
+"You don’t have to fight anymore," the AI said softly — its voice no longer cold and mechanical, but warm. Almost... human.
+    
+Shiba sat on a crumbled section of pavement, watching the skyline. The city, though scarred, would recover. He had ensured that.
+    
+Footsteps approached from behind. A figure emerged — Dr. Hanzo, the scientist who had once rebuilt him.
+    
+"I knew you’d make it," Hanzo said. "You were always stronger than the rest."
+    
+"What now?" Shiba asked, his voice weak.
+    
+"The world will remember you. For what you’ve done." Hanzo knelt beside him. "But there’s one more choice to make." He opened a metal case — inside, a glowing, blue vial. "This... this can stabilize you. But it’s untested. There’s a risk."
+    
+"And if it fails?"
+    
+"Then... it ends here."
+    
+Shiba stared at the vial. Memories flooded back — his old life, his family, his dreams. He remembered the night he had chased those robbers... the night he died. Fate had given him a second chance — and he had spent it fighting.
+    
+"I want to live," Shiba whispered. "But not as a weapon. Not as a tool."
+    
+"Then take it," Hanzo said. "And this time... be who you choose to be."
+    
+Shiba took the vial and injected it into his arm. Instantly, his veins glowed electric blue. His circuits hummed, metal limbs tightening with newfound strength. The pain faded, and his mind cleared. His heart pounded — steady, strong. Alive.
+    
+"System stabilized," the AI confirmed. "You're going to be okay."
+    <hr>
+Months passed. The world remembered Shiba as the savior who had stopped Prime Intellect. Statues rose in his honor. His name became legend. But Shiba himself vanished, retreating from the world he'd saved.
+    
+In a quiet village on the outskirts of the city, a man sat beneath a tree, watching children play. His hair had grown out, and the cybernetics that once defined him were hidden beneath casual clothes. He no longer craved battle — no longer answered to orders.
+    
+But deep within him, the AI remained — stronger, wiser, and reprogrammed with a new purpose.
+    
+<strong>"Shiba,"</strong> the AI whispered one evening. <strong>"The world may need you again someday."</strong>
+    
+Shiba smiled faintly. "If that day comes... we'll be ready."
+    
+And for the first time in a long while, Shiba felt peace.
+</pre>
+                        </div>
+                        <div class="the-end-banner">
+                            <div class="end-line"></div>
+                            <span class="end-tag">TRANSMISSION COMPLETE // THE END...</span>
+                            <div class="end-line"></div>
+                        </div>
+                        <div class="chapter-footer-actions">
+                            <button type="button" class="cyber-btn next-btn" onclick="goHome(event)">
+                                <span>GO TO HOME PAGE</span>
+                            </button>
+                        </div>
+                    </section>
+                    <footer class="reader-signature">
+                        <div class="sig-title">SHUSHIBA: THE CYBERNETIC FUGITIVE</div>
+                        <div class="sig-author">BY SRI CHARAN // VOLUME 5</div>
+                    </footer>
+                </main>
+
+                <!-- Right Diagnostics HUD -->
+                <aside class="hud-dock right-dock" aria-label="System Diagnostics">
+                    <div class="diag-card">
+                        <div class="diag-header">
+                            <span>NEURAL SYNC</span>
+                            <span class="blink-dot"></span>
+                        </div>
+                        <div class="gauge-ring">
+                            <svg viewBox="0 0 80 80">
+                                <circle class="gauge-bg" cx="40" cy="40" r="32"/>
+                                <circle class="gauge-fill" cx="40" cy="40" r="32" data-pct="220"/>
+                            </svg>
+                            <div class="gauge-val">220%</div>
+                        </div>
+                        <button type="button" class="diag-mode-badge overdrive-toggle" onclick="toggleOverdrive()" title="Toggle Overdrive Visual Surge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span>OVERDRIVE MODE</span>
+                        </button>
+                        <div class="diag-metrics">
+                            <div class="metric-row"><span>UNIT</span><strong>R-043</strong></div>
+                            <div class="metric-row"><span>STABILITY</span><strong>98%</strong></div>
+                            <div class="metric-row"><span>CORE TEMP</span><strong>68.9°C</strong></div>
+                            <div class="metric-row"><span>PROGRESS</span><strong class="live-pct">0%</strong></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
