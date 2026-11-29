@@ -1,5 +1,6 @@
 let activeVolumeEl = null;
 let currentFontSize = parseInt(localStorage.getItem("shushiba_font_size") || "18", 10);
+let toastTimeout = null;
 document.documentElement.style.setProperty("--reader-font-size", currentFontSize + "px");
 
 // Restore scanline preference
@@ -7,11 +8,31 @@ if (localStorage.getItem("shushiba_scanlines") === "off") {
     document.documentElement.classList.remove("scanlines-on");
 }
 
+function showCyberToast(message) {
+    const toast = document.getElementById("cyber-toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3200);
+}
+
+function showComingSoon(volName) {
+    showCyberToast("ACCESS LOCKED // " + volName.toUpperCase() + " RELEASES WEEKLY");
+}
+
+function showLockedToast(e, chapterTitle) {
+    if (e) e.preventDefault();
+    showCyberToast("ENCRYPTED LOG // " + chapterTitle.toUpperCase() + " DROPS NEXT WEEK");
+}
+
 function updateBookmarkBanner() {
     const savedVol = localStorage.getItem("shushiba_last_vol");
     const statusEl = document.getElementById("bookmark-status");
     const resumeBtn = document.getElementById("resume-cta");
-    if (savedVol && statusEl && resumeBtn) {
+    if (savedVol && document.getElementById(savedVol) && statusEl && resumeBtn) {
         const volNum = savedVol.replace("volume", "");
         statusEl.innerHTML = 'LAST SESSION : <strong>VOLUME ' + volNum + '</strong>';
         resumeBtn.querySelector("span").textContent = "RESUME VOL " + volNum;
@@ -20,13 +41,17 @@ function updateBookmarkBanner() {
 
 function resumeReading() {
     const savedVol = localStorage.getItem("shushiba_last_vol") || "volume1";
-    loadVolume(savedVol);
+    const target = document.getElementById(savedVol) ? savedVol : "volume1";
+    loadVolume(target);
 }
 
 function loadVolume(volumeId, pushHistory = true) {
     const normalizedId = volumeId.replace(/\.html$/i, "");
     const targetVolume = document.getElementById(normalizedId);
-    if (!targetVolume) return;
+    if (!targetVolume) {
+        showComingSoon(normalizedId.replace("volume", "Volume "));
+        return;
+    }
 
     const homeView = document.getElementById("home-view");
 
@@ -169,8 +194,8 @@ function scrollToTopReader() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Smooth Chapter Scrolling with Offset
-document.querySelectorAll('.volume-view a[href^="#"]').forEach(anchor => {
+// Smooth Chapter Scrolling with Offset (Only for unlocked chapters)
+document.querySelectorAll('.volume-view a[href^="#"]:not(.locked-pill)').forEach(anchor => {
     anchor.addEventListener("click", function(e) {
         const href = this.getAttribute("href");
         if (!href || href === "#") return;
@@ -203,7 +228,7 @@ function updateScrollState() {
     }
 
     const sections = activeVolumeEl.querySelectorAll("section.chapter-panel");
-    const navLinks = activeVolumeEl.querySelectorAll(".chapter-pill-nav a");
+    const navLinks = activeVolumeEl.querySelectorAll(".chapter-pill-nav a:not(.locked-pill)");
 
     sections.forEach((section, index) => {
         const top = window.scrollY;
@@ -231,7 +256,7 @@ window.addEventListener("scroll", updateScrollState);
 // Browser Back / Forward Support
 window.addEventListener("popstate", () => {
     const hash = window.location.hash.replace("#", "");
-    if (/^volume[1-5]$/.test(hash)) {
+    if (/^volume[1-5]$/.test(hash) && document.getElementById(hash)) {
         loadVolume(hash, false);
     } else {
         goHome(null, false);
@@ -242,7 +267,7 @@ window.addEventListener("popstate", () => {
 window.addEventListener("DOMContentLoaded", () => {
     updateBookmarkBanner();
     const hash = window.location.hash.replace("#", "");
-    if (/^volume[1-5]$/.test(hash)) {
+    if (/^volume[1-5]$/.test(hash) && document.getElementById(hash)) {
         loadVolume(hash, false);
     }
 });
