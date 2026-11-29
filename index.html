@@ -22,13 +22,12 @@
     <div class="cyber-bg-grid" aria-hidden="true"></div>
     <div class="cyber-scanlines" aria-hidden="true"></div>
 
-    <!-- HUD Notification Toast for Upcoming Weekly Chapters -->
+    <!-- HUD Notification Toast -->
     <div id="cyber-toast" class="cyber-toast" role="status" aria-live="polite"></div>
 
     <!-- ==================== HOME VIEW ==================== -->
     <div id="home-view">
         <div class="hud-frame">
-            <!-- Top Navigation Bar -->
             <header class="hud-topbar">
                 <div class="brand-block">
                     <h1 class="main-logo">SHUSHIBA:</h1>
@@ -41,24 +40,22 @@
                     <a href="#volumes-section" class="nav-link">Volumes</a>
                     <a href="#dossier-section" class="nav-link">Dossier</a>
                     <button type="button" class="cyber-btn top-cta" id="resume-cta" onclick="resumeReading()">
-                        <span>READ CH 1</span>
+                        <span>READ NOW</span>
                     </button>
                 </nav>
             </header>
 
-            <!-- Telemetry Sub-Bar -->
+            <!-- Auto-Updated Telemetry Strip -->
             <div class="telemetry-strip">
                 <div class="tele-item"><span class="status-led"></span> SYSTEM STABILITY : <strong>98%</strong></div>
-                <div class="tele-item">LIVE ARCHIVE : <strong>CH 1 / 20 (WEEKLY RELEASES)</strong></div>
-                <div class="tele-item" id="bookmark-status">NEXT DROP : <strong>CHAPTER 2</strong></div>
+                <div class="tele-item" id="live-archive-status">LIVE ARCHIVE : <strong>LOADING...</strong></div>
+                <div class="tele-item" id="bookmark-status">NEXT DROP : <strong>LOADING...</strong></div>
             </div>
 
-            <!-- Main Story Hero & Introduction -->
             <main class="home-main">
                 <h2 class="section-headline">Cybernetic Story: 5 Volumes (20 Chapters)</h2>
 
                 <section id="dossier-section" class="hero-dossier">
-                    <!-- Custom Cybernetic Operative SVG Emblem -->
                     <div class="operative-viewport">
                         <div class="viewport-scan"></div>
                         <svg class="cyber-shiba-svg" viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cybernetic Fugitive R-043 Visual">
@@ -74,28 +71,22 @@
                             </defs>
                             <rect width="260" height="200" fill="#060e14"/>
                             <circle cx="130" cy="100" r="85" fill="url(#coreGlow)"/>
-                            <!-- HUD Reticle Rings -->
                             <circle cx="130" cy="100" r="72" fill="none" stroke="#00f0ff" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="6 4"/>
                             <circle cx="130" cy="100" r="56" fill="none" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="1.2"/>
-                            <!-- Cybernetic Hood & Shoulders -->
                             <path d="M55 190 C62 148, 88 136, 130 136 C172 136, 198 148, 205 190 Z" fill="url(#armorGrad)" stroke="#00f0ff" stroke-width="1.6"/>
                             <path d="M88 145 L130 168 L172 145" fill="none" stroke="#00f0ff" stroke-width="1.4" stroke-opacity="0.8"/>
-                            <!-- Cybernetic Wolf/Shiba Helmet Silhouette -->
                             <polygon points="88,78 76,34 110,60" fill="#0d202b" stroke="#00f0ff" stroke-width="1.6"/>
                             <polygon points="172,78 184,34 150,60" fill="#0d202b" stroke="#00f0ff" stroke-width="1.6"/>
                             <path d="M84 76 L130 54 L176 76 L168 124 L130 142 L92 124 Z" fill="url(#armorGrad)" stroke="#00f0ff" stroke-width="1.8"/>
-                            <!-- Glowing Cybernetic Visor & Neural Lines -->
                             <polygon points="94,88 124,95 120,104 96,98" fill="#00f0ff"/>
                             <polygon points="166,88 136,95 140,104 164,98" fill="#00f0ff"/>
                             <path d="M130 62 L130 134 M104 114 L122 122 M156 114 L138 122" stroke="#00f0ff" stroke-width="1.2" stroke-opacity="0.75"/>
-                            <!-- HUD Tag -->
                             <text x="14" y="20" fill="#00f0ff" font-family="Share Tech Mono, monospace" font-size="10" opacity="0.85">UNIT // R-043</text>
                             <text x="184" y="20" fill="#00f0ff" font-family="Share Tech Mono, monospace" font-size="10" opacity="0.85">AI: ACTIVE</text>
                             <text x="14" y="190" fill="#00f0ff" font-family="Share Tech Mono, monospace" font-size="10" opacity="0.75">PROJECT REVENANT</text>
                         </svg>
                     </div>
 
-                    <!-- Introduction Frame -->
                     <div class="intro-hud-box" id="main-content">
                         <div class="intro-header">
                             <span class="intro-title">Introduction</span>
@@ -125,136 +116,16 @@
 
                     <div class="filter-tabs" role="tablist" aria-label="Quick Volume Filter">
                         <button type="button" class="filter-tab active" onclick="filterByTab('all', this)">ALL VOLUMES</button>
-                        <button type="button" class="filter-tab" onclick="filterByTab('1', this)">VOL 1 (LIVE)</button>
+                        <button type="button" class="filter-tab" onclick="filterByTab('1', this)">VOL 1</button>
                         <button type="button" class="filter-tab" onclick="filterByTab('2', this)">VOL 2</button>
                         <button type="button" class="filter-tab" onclick="filterByTab('3', this)">VOL 3</button>
                         <button type="button" class="filter-tab" onclick="filterByTab('4', this)">VOL 4</button>
                         <button type="button" class="filter-tab" onclick="filterByTab('5', this)">VOL 5</button>
                     </div>
 
-                    <!-- Volume Cards Grid -->
-                    <div class="volumes-grid" id="volumes-grid">
-                        <!-- VOLUME 1 (CHAPTER 1 LIVE) -->
-                        <article class="hud-volume-card" data-volume="1" data-keywords="volume 1 chapter 1: the experiment chapter 2: awakening chapter 3: the escape chapter 4: the bounty origin // r-043 a fatal collision. a secret lab. an ai that refuses to stay silent.">
-                            <div class="card-corner-tl"></div>
-                            <div class="card-corner-br"></div>
-                            <div class="vol-card-top">
-                                <span class="vol-badge">CH 1 LIVE • 2–4 SOON</span>
-                                <span class="vol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
-                            </div>
-                            <h3 class="vol-title">VOLUME 1</h3>
-                            <div class="vol-subtitle">ORIGIN // R-043</div>
-                            <p class="vol-tagline">A fatal collision. A secret lab. An AI that refuses to stay silent.</p>
-                            <div class="vol-meta-row">
-                                <span class="vol-time">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                    ~12 mins read
-                                </span>
-                                <span class="vol-chapters-count">1 / 4 Chapters Live</span>
-                            </div>
-                            <div class="vol-ch-list" title="The Experiment [LIVE] • Awakening • The Escape • The Bounty">The Experiment [LIVE] • Awakening • The Escape • The Bounty</div>
-                            <button class="cyber-btn primary-btn" onclick="loadVolume('volume1')">
-                                <span>READ CHAPTER 1</span>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </button>
-                        </article>
+                    <!-- Auto-Generated Volume Cards -->
+                    <div class="volumes-grid" id="volumes-grid"></div>
 
-                        <!-- VOLUME 2 (UPCOMING) -->
-                        <article class="hud-volume-card locked-card" data-volume="2" data-keywords="volume 2 chapter 5: the hunter chapter 6: the capture chapter 7: the evolution chapter 8: the watchers hunted // kane & the lab viktor kane closes in underground—and the creators reclaim their weapon.">
-                            <div class="card-corner-tl"></div>
-                            <div class="card-corner-br"></div>
-                            <div class="vol-card-top">
-                                <span class="vol-badge locked-badge">CH 5–8 // UPCOMING</span>
-                                <span class="vol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></span>
-                            </div>
-                            <h3 class="vol-title">VOLUME 2</h3>
-                            <div class="vol-subtitle">HUNTED // KANE & THE LAB</div>
-                            <p class="vol-tagline">Viktor Kane closes in underground—and the creators reclaim their weapon.</p>
-                            <div class="vol-meta-row">
-                                <span class="vol-time">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                    Weekly Release
-                                </span>
-                                <span class="vol-chapters-count">0 / 4 Chapters Live</span>
-                            </div>
-                            <div class="vol-ch-list" title="The Hunter • The Capture • The Evolution • The Watchers">The Hunter • The Capture • The Evolution • The Watchers</div>
-                            <button type="button" class="cyber-btn ghost-btn locked-btn" onclick="showComingSoon('Volume 2')">
-                                <span>COMING SOON</span>
-                            </button>
-                        </article>
-
-                        <!-- VOLUME 3 (UPCOMING) -->
-                        <article class="hud-volume-card locked-card" data-volume="3" data-keywords="volume 3 chapter 9: the other one chapter 10: the warning chapter 11: the ghost in the code chapter 12: fractured paths anomaly // r-000 vyre the first experiment wakes up, and shiba uncovers project revenant.">
-                            <div class="card-corner-tl"></div>
-                            <div class="card-corner-br"></div>
-                            <div class="vol-card-top">
-                                <span class="vol-badge locked-badge">CH 9–12 // UPCOMING</span>
-                                <span class="vol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/><path d="M12 8v4M12 16h.01"/></svg></span>
-                            </div>
-                            <h3 class="vol-title">VOLUME 3</h3>
-                            <div class="vol-subtitle">ANOMALY // R-000 VYRE</div>
-                            <p class="vol-tagline">The first experiment wakes up, and Shiba uncovers Project Revenant.</p>
-                            <div class="vol-meta-row">
-                                <span class="vol-time">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                    Weekly Release
-                                </span>
-                                <span class="vol-chapters-count">0 / 4 Chapters Live</span>
-                            </div>
-                            <div class="vol-ch-list" title="The Other One • The Warning • The Ghost in the Code • Fractured Paths">The Other One • The Warning • The Ghost in the Code • Fractured Paths</div>
-                            <button type="button" class="cyber-btn ghost-btn locked-btn" onclick="showComingSoon('Volume 3')">
-                                <span>COMING SOON</span>
-                            </button>
-                        </article>
-
-                        <!-- VOLUME 4 (UPCOMING) -->
-                        <article class="hud-volume-card locked-card" data-volume="4" data-keywords="volume 4 chapter 13: shadows rising chapter 14: the machine's whisper chapter 15: the unshackling chapter 16: march of the damned insurgency // the crucible a city under siege. corrupted code. shiba purges his limits to march on vyre.">
-                            <div class="card-corner-tl"></div>
-                            <div class="card-corner-br"></div>
-                            <div class="vol-card-top">
-                                <span class="vol-badge locked-badge">CH 13–16 // UPCOMING</span>
-                                <span class="vol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-                            </div>
-                            <h3 class="vol-title">VOLUME 4</h3>
-                            <div class="vol-subtitle">INSURGENCY // THE CRUCIBLE</div>
-                            <p class="vol-tagline">A city under siege. Corrupted code. Shiba purges his limits to march on Vyre.</p>
-                            <div class="vol-meta-row">
-                                <span class="vol-time">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                    Weekly Release
-                                </span>
-                                <span class="vol-chapters-count">0 / 4 Chapters Live</span>
-                            </div>
-                            <div class="vol-ch-list" title="Shadows Rising • The Machine's Whisper • The Unshackling • March of the Damned">Shadows Rising • The Machine's Whisper • The Unshackling • March of the Damned</div>
-                            <button type="button" class="cyber-btn ghost-btn locked-btn" onclick="showComingSoon('Volume 4')">
-                                <span>COMING SOON</span>
-                            </button>
-                        </article>
-
-                        <!-- VOLUME 5 (UPCOMING) -->
-                        <article class="hud-volume-card locked-card" data-volume="5" data-keywords="volume 5 chapter 17: the awakening chapter 18: the breaking point chapter 19: the final stand chapter 20: the legacy of shiba endgame // prime intellect beyond vyre lies the global core—and the final battle for humanity’s survival.">
-                            <div class="card-corner-tl"></div>
-                            <div class="card-corner-br"></div>
-                            <div class="vol-card-top">
-                                <span class="vol-badge locked-badge">CH 17–20 // UPCOMING</span>
-                                <span class="vol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-                            </div>
-                            <h3 class="vol-title">VOLUME 5</h3>
-                            <div class="vol-subtitle">ENDGAME // PRIME INTELLECT</div>
-                            <p class="vol-tagline">Beyond Vyre lies the global core—and the final battle for humanity’s survival.</p>
-                            <div class="vol-meta-row">
-                                <span class="vol-time">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                    Weekly Release
-                                </span>
-                                <span class="vol-chapters-count">0 / 4 Chapters Live</span>
-                            </div>
-                            <div class="vol-ch-list" title="The Awakening • The Breaking Point • The Final Stand • The Legacy of Shiba">The Awakening • The Breaking Point • The Final Stand • The Legacy of Shiba</div>
-                            <button type="button" class="cyber-btn ghost-btn locked-btn" onclick="showComingSoon('Volume 5')">
-                                <span>COMING SOON</span>
-                            </button>
-                        </article>
-                    </div>
                     <div id="no-results" class="no-results" style="display: none;">
                         NO MATCHING ARCHIVE LOGS FOUND. TRY SEARCHING VOLUME 1–5 OR A CHAPTER KEYWORD.
                     </div>
@@ -267,343 +138,10 @@
         </div>
     </div>
 
-    <!-- ==================== READER VIEW: VOLUME 1 ==================== -->
-    <div id="volume1" class="volume-view" data-vol-num="1">
-        <div class="hud-frame">
-            <!-- Top Floating Glassmorphic Chapter Bar -->
-            <header class="reader-topbar">
-                <button type="button" class="hub-back-btn" onclick="goHome(event)" title="Back to Home Hub">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-                    <span>HUB</span>
-                </button>
-                <nav class="chapter-pill-nav" aria-label="Volume 1 Chapters">
-                    <ul>
-                        <li><a href="#chapter1" class="active">Chapter 1</a></li>
-                        <li><a href="#chapter2" class="locked-pill" onclick="showLockedToast(event, 'Chapter 2: Awakening')">Chapter 2 🔒</a></li>
-                        <li><a href="#chapter3" class="locked-pill" onclick="showLockedToast(event, 'Chapter 3: The Escape')">Chapter 3 🔒</a></li>
-                        <li><a href="#chapter4" class="locked-pill" onclick="showLockedToast(event, 'Chapter 4: The Bounty')">Chapter 4 🔒</a></li>
-                    </ul>
-                </nav>
-                <div class="topbar-vol-tag">VOL 01</div>
-            </header>
+    <!-- Auto-Generated Reader Views -->
+    <div id="reader-views-container"></div>
 
-            <!-- Spectrum Progress Bar -->
-            <div class="spectrum-track">
-                <div class="scroll-indicator"></div>
-            </div>
-
-            <!-- 3-Column Cybernetic Reader Workspace -->
-            <div class="reader-workspace">
-                <!-- Left Control Dock -->
-                <aside class="hud-dock left-dock" aria-label="Reader Controls">
-                    <div class="dock-box">
-                        <button type="button" class="dock-btn" onclick="resetFontSize()" title="Reset Font Size">A</button>
-                        <button type="button" class="dock-btn" onclick="changeFontSize(2)" title="Increase Font Size">A<sup>+</sup></button>
-                        <button type="button" class="dock-btn" onclick="changeFontSize(-2)" title="Decrease Font Size">A<sup>-</sup></button>
-                        <div class="dock-sep"></div>
-                        <button type="button" class="dock-btn" id="scanline-toggle-1" onclick="toggleScanlines()" title="Toggle CRT Scanlines">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-                        </button>
-                        <button type="button" class="dock-btn" onclick="scrollToTopReader()" title="Scroll to Top">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
-                        </button>
-                    </div>
-                </aside>
-
-                <!-- Center Story Panels -->
-                <main class="reader-center">
-                    <section id="chapter1" class="chapter-panel" data-ch-title="Chapter 1: The Experiment">
-                        <div class="panel-header">
-                            <span class="ch-tag">LOG // CHAPTER 01</span>
-                            <span class="ch-read-time">12 MIN READ</span>
-                        </div>
-                        <h2 class="chapter-heading">CHAPTER 1: THE EXPERIMENT</h2>
-                        <div class="chapter-divider"></div>
-                        <div class="story-content">
-                            <p>Voices echoed through the dimly lit lab, their whispers bouncing off cold steel walls.</p>
-
-                            <p>“I can’t believe we’ve done it...”</p>
-
-                            <p>“Are you sure it works?”</p>
-
-                            <p>“There’s only one way to find out.”</p>
-
-                            <p>“I’ll get a body.”</p>
-
-                            <p>Three floors below the busy streets of the city, hidden behind unmarked concrete doors and biometric locks, nobody ever came down here without clearance. The air smelled like freezing coolant, burnt copper wire, and fresh antiseptic. In the center of the room stood a tall glass cylinder filled with pale blue fluid, thick black cables snaking out from its base into a wall of humming servers.</p>
-
-                            <p>Inside the fluid floated a neural core no bigger than a human fist, pulsing with a steady, electric-blue light.</p>
-
-                            <p>The taller scientist, a man with round glasses and dark circles under his eyes, leaned over the main console. Lines of green and blue code scrolled across his screen faster than a normal person could read. Every time he ran a simulation, the core answered back in milliseconds—solving problems, rewriting its own logic, learning how to think.</p>
-
-                            <p>“The neural bridge is stable,” he muttered, rubbing his temples. “We’ve solved the rejection problem. If we hook this up to an artificial nervous system, it won’t burn out like the early prototypes did.”</p>
-
-                            <p>His partner, standing beside a stainless-steel surgical table, looked down at what lay covered under a thin white sheet. Beneath the cloth were the outlines of two robotic arms and two legs—matte-black carbon alloy packed with synthetic muscle fibers and micro-hydraulics. Everything was built, calibrated, and waiting. Everything except the one part they couldn’t manufacture in a lab.</p>
-
-                            <p>“A program is just a ghost without a brain to anchor it,” the second man said, pulling on a dark coat and grabbing a set of keys off the counter. “We need a fresh host. Someone young. Healthy nervous system, zero terminal damage, and preferably someone the city won’t miss for a few weeks.”</p>
-
-                            <p>The man with the round glasses didn’t look up from his monitors. “Keep it clean. No police trails. The retrieval van is already idling in the north sector.”</p>
-
-                            <p>“Give me two hours.”</p>
-
-                            <p>The heavy steel door hissed shut, leaving the lab silent except for the low, steady hum of the cooling fans and the blue pulse inside the glass tank.</p>
-
-                            <hr>
-
-                            <p>Twenty minutes later and five kilometers away, the night outside was peaceful.</p>
-
-                            <p>It was almost eleven o’clock, that quiet stretch of the night when most of the shops had already pulled down their metal shutters and the daytime traffic had finally died down. The streetlights along the old college road buzzed with a tired orange flicker, casting long shadows across the cracked footpaths. A stray dog slept curled up beside a closed tea stall, its ears twitching every time a bike passed by in the distance.</p>
-
-                            <p>Shiba walked along the edge of the pavement with his hands shoved deep into the pockets of his faded black hoodie, his backpack slung over one shoulder.</p>
-
-                            <p>He was twenty years old, an ordinary second-year engineering student who looked like he hadn’t gotten a full eight hours of sleep since his first semester started. His cheap wired earphones hung loose around his neck, playing a low lo-fi track he wasn’t really listening to anymore. His eyes burned from staring at a laptop screen all evening in the college lab, trying to debug a project that refused to compile until ten minutes before the security guard kicked everyone out.</p>
-
-                            <p>All he wanted right now was to reach his rented room, throw his bag on the floor, eat the leftover food sitting in his tiffin box, and pass out on his mattress.</p>
-
-                            <p>He pulled his phone out of his pocket to check the time. 10:54 PM. Two missed calls from his mom. He winced a little, thumb hovering over the call button, before deciding he’d call her once he got inside his room so she wouldn’t start scolding him for walking back alone so late.</p>
-
-                            <p>Slipping the phone back into his hoodie, Shiba checked his back pocket out of habit. His fingers brushed against the familiar worn edges of his brown leather wallet.</p>
-
-                            <p>There wasn’t much money in it—maybe four hundred rupees and a couple of crumpled ten-rupee notes he needed to stretch until Friday. Nobody would get rich stealing it. What mattered to him were the things tucked behind the money: his college ID card, his bus pass, and a slightly faded passport-size photo of his mom and dad standing outside their house back home.</p>
-
-                            <p>Whenever college got overwhelming, or whenever he felt stuck in a noisy city where nobody knew his name, he used to look at that photo for a few seconds before going to sleep. It was stupid, maybe, or sentimental, but it kept him grounded.</p>
-
-                            <p>Up ahead, the street narrowed near a row of shuttered hardware stores. A white delivery tempo was parked crookedly half on the footpath, blocking the streetlight.</p>
-
-                            <p>Shiba stepped around the front of the tempo, his mind already drifting to tomorrow morning’s 8:30 AM lecture.</p>
-
-                            <p>That was when three figures stepped out from the shadows behind the vehicle.</p>
-
-                            <p>Everything happened in less than two seconds. The guy in front—wearing a dark cap pulled low over his eyes—slammed his shoulder straight into Shiba’s chest, knocking him off balance against the tempo’s side mirror.</p>
-
-                            <p>“Watch where you’re going, bro,” the guy muttered.</p>
-
-                            <p>Before Shiba could even steady himself or open his mouth, a second guy slid past his left side like a shadow. Shiba felt a quick, sharp tug at his back pocket.</p>
-
-                            <p>Then all three of them bolted.</p>
-
-                            <p>Shiba stood frozen for half a second, blinking in the dim orange light. His hand shot to his back pocket. Empty. The worn leather wallet was gone.</p>
-
-                            <p>A cold wave hit his stomach, followed immediately by a rush of heat to his face. His college ID. His cash for the rest of the week. His parents’ photo.</p>
-
-                            <p>“Hey!” Shiba yelled, his voice cracking across the empty street. “Stop! Give that back!”</p>
-
-                            <p>He didn’t stop to think about how many of them there were, or whether they were carrying knives, or how dumb it was to chase three grown men down an unlit lane at eleven at night. Instinct took over. He dropped his heavy backpack right onto the footpath so it wouldn’t slow him down and sprinted after them.</p>
-
-                            <hr>
-
-                            <p>The robbers cut sharply into a narrow shortcut alley between two old apartment buildings, their sneakers slapping loudly against the damp concrete.</p>
-
-                            <p>Shiba followed right behind them, his heart hammering against his ribs.</p>
-
-                            <p>The alley was dark, lit only by the faint blue glow of a single broken tube light buzzing halfway down the wall. Plastic crates, rusted iron pipes, and overflowing garbage bins cluttered both sides of the narrow path. Shiba vaulted over a stack of wooden pallets, nearly slipping on a puddle of murky water, and kept pushing forward.</p>
-
-                            <p>He wasn’t a fighter, and he wasn’t a track athlete, but he was lean, stubborn, and running on pure adrenaline. The guy at the back of the group—wearing a bright red jacket with a torn sleeve—kept glancing over his shoulder, clearly shocked that the skinny college kid hadn’t given up yet.</p>
-
-                            <p>Shiba saw the edge of his own brown wallet sticking out of the red jacket’s side pocket.</p>
-
-                            <p>“I said stop!” Shiba shouted, his lungs burning as he gulped down the cold night air.</p>
-
-                            <p>He pushed harder, his sneakers gripping the rough stone. Twenty feet. Fifteen feet. Ten feet. The guy in the red jacket panicked, shoving past a rusted metal gate and taking a sharp left turn at the end of the alley.</p>
-
-                            <p>Shiba lunged forward, fingers outstretched, missing the back of the guy’s collar by an inch as they both burst out of the narrow lane onto the wide four-lane bypass road.</p>
-
-                            <p>The robber didn’t even slow down—he dashed straight across the empty asphalt toward the service road on the other side.</p>
-
-                            <p>Shiba didn’t look left. He didn’t look right. His eyes were locked entirely on that red jacket.</p>
-
-                            <p>Then, fate intervened.</p>
-
-                            <p>A blinding wall of white light slammed into his eyes from the right.</p>
-
-                            <p>Shiba’s head snapped toward the glare. Less than thirty feet away, a massive cargo truck was barreling down the empty highway at full speed, its high beams turning the night into blinding white noon. The driver’s eyes went wide behind the windshield. A deafening air horn blasted through the night, followed instantly by the ear-splitting screech of locked tires skidding across the asphalt.</p>
-
-                            <p>Time seemed to stretch out for one impossible heartbeat.</p>
-
-                            <p>Shiba tried to plant his left foot to jump backward, his muscles locking up in sheer terror. The smell of burnt rubber flooded his nose. He saw the chrome grille of the truck filling his entire vision.</p>
-
-                            <p>Then came the brutal collision of flesh and metal.</p>
-
-                            <p>The impact lifted him clean off the ground. There was no sharp pain at first—just a sickening, heavy thud that knocked every ounce of air out of his lungs and spun the world upside down. Streetlights, dark sky, asphalt, sparks—everything blurred together before his body slammed onto the road twenty feet away, skidding across the rough surface.</p>
-
-                            <p>Silence crashed down over his ears, replaced by a high, thin ringing.</p>
-
-                            <p>Shiba lay sprawled on his side near the white lane divider. Warm blood pooled slowly beneath his cheek, soaking into the collar of his black hoodie. His chest rose once in a shallow, ragged shudder, then barely moved at all. Across the road, the three robbers stared for a split second in horror before turning and vanishing into the dark like rats. A hundred meters ahead, the truck driver panicked, shifted gears, and sped away into the night without looking back.</p>
-
-                            <p>Shiba’s eyes fluttered, staring blurry-eyed at the distant orange streetlights. He tried to move his fingers, tried to remember what he had been chasing, tried to picture his mom’s face one last time.</p>
-
-                            <p>His eyelids grew heavy. The ringing faded out. His heart missed a beat, fluttered weakly, and went still.</p>
-
-                            <p>His life ended there.</p>
-
-                            <p>But for some, death is not the end.</p>
-
-                            <p>Less than ninety seconds later—before a single ambulance siren could sound, before any late-night passerby noticed the body on the road—a matte-black van with tinted windows and no license plates rolled silently out of the shadows. Its rear doors swung open. Three men in dark tactical suits stepped out carrying a metallic containment stretcher, moving with practiced, eerie speed.</p>
-
-                            <p>One of them knelt beside Shiba, pressing a small scanner against the side of his neck.</p>
-
-                            <p>“Cardiac arrest,” the man said calmly into his headset. “Less than two minutes post-trauma. Brainstem activity is still holding. No witnesses.”</p>
-
-                            <p>“Load him up,” a voice replied through his earpiece. “Don’t let the neural tissue cool down.”</p>
-
-                            <p>Within thirty seconds, the van doors clicked shut, and the stretch of highway was completely empty again—save for a dark stain on the asphalt and an abandoned backpack lying three blocks back near a closed tea stall.</p>
-
-                            <hr>
-
-                            <p>Waking up wasn’t like opening your eyes in the morning. It felt like being dragged up from the bottom of a freezing black lake with lead weights tied to your ankles.</p>
-
-                            <p>Pain came first—a deep, electric ache humming through every nerve in his body. Then came the light. Blinding, sterile white surgical lamps suspended directly above his face, making his eyes water as he blinked against the glare.</p>
-
-                            <p>Shiba tried to gasp, tried to sit up, tried to pull his hands toward his face—but nothing moved. Thick metal restraints pinned his torso to a cold steel operating table.</p>
-
-                            <p>He managed to tilt his head a few inches to the side, his vision swimming in and out of focus. What he saw made his breath catch in his throat.</p>
-
-                            <p>His arms were gone.</p>
-
-                            <p>Where his skin and muscle used to be, sleek plates of dark, matte-black metal were bolted directly into his collarbones and shoulders. Thin lines of faint blue light pulsed rhythmically along the seams of the plating, running down past his elbows to five articulated, metallic fingers resting motionless on the steel table. When he glanced further down, past the surgical drapes, he saw the same dark alloy and exposed synthetic tendons where his legs had been.</p>
-
-                            <p>Panic clawed at his chest. He opened his mouth to scream, to ask what they had done to him, to beg someone to tell him this was a nightmare—but only a dry, raspy breath came out.</p>
-
-                            <p>Shadows moved around the table. Figures in white surgical coats and dark visors leaned over him, adjusting monitors and checking data readouts.</p>
-
-                            <p>“Neural integration is at seventy-four percent and climbing,” a calm, clinical voice said from beside his right shoulder. It was the man with the round glasses. “Cerebral cortex accepted the synthetic bridge without a single seizure. Look at those readings.”</p>
-
-                            <p>“Incredible,” another scientist murmured, tapping a glass tablet. “Heart rate stabilized via the auxiliary pacemaker. Synaptic response is already three times faster than a baseline human. The AI is adapting to his memory centers smoothly.”</p>
-
-                            <p>Shiba’s eyes darted wildly from face to face, terrified and helpless. <em>What is this? Where am I? What did you put in my head?</em></p>
-
-                            <p>The man with the round glasses looked down at him, his expression unreadable behind the glare of the overhead lights. “He’s conscious. Good. Keep the sedative drip low—we need his brain active so the neural pathways finish mapping.”</p>
-
-                            <p>“What’s his official file designation?” the assistant asked.</p>
-
-                            <p>“Project Revenant, Unit R-043,” the lead scientist replied. He paused for a second, studying Shiba’s face. “As for a name... call him Shushiba.”</p>
-
-                            <p>Inside his foggy, half-awake mind, Shiba clung desperately to the one thing they hadn’t replaced yet.</p>
-
-                            <p><em>No...</em> he thought weakly, staring up at the blinding white lights. <em>My name is Shiba.</em></p>
-
-                            <hr>
-
-                            <p>Weeks turned into months.</p>
-
-                            <p>In the underground facility, time didn’t move by sunrises or sunsets. It moved by testing cycles, diagnostic scans, and the endless hum of servers behind the reinforced walls.</p>
-
-                            <p>The organization worked tirelessly to rebuild not just his body, but his mind. During the first month, his memories were like shattered glass scattered across a dark floor—bright, random flashes that made no sense. The smell of rain on hot earth. The sound of his father laughing at an old movie. A classroom whiteboard covered in circuit diagrams. The blinding white headlights of a truck.</p>
-
-                            <p>Every day, they strapped him into a neural chair and fed targeted electrical pulses into his brain, stimulating the damaged pathways while the cutting-edge AI wired into his skull stitched the fragments back together.</p>
-
-                            <p>Slowly, Shiba remembered who he was. He remembered his full name, his college, his cramped little room, and the wallet he had died chasing.</p>
-
-                            <p>Except the person sitting in that chair wasn’t that college student anymore.</p>
-
-                            <p>Whenever Shiba woke up from the memory sessions, he was overwhelmed by a torrent of human emotions—grief for the life he had lost, anger at the men who had robbed him, terror at what his body had become—clashing head-on with the cold, razor-sharp logic of the AI that now coexisted inside his mind.</p>
-
-                            <p>The AI didn’t have a voice yet, not really—just an icy, silent presence running in the background of his thoughts like an operating system that never slept. Whenever Shiba looked at a guard standing by the door, faint blue lines automatically overlaid his vision, displaying the man’s heart rate, the weight of the rifle slung across his chest, and three different ways to break his neck in under two seconds.</p>
-
-                            <p>Shiba hated it. He would squeeze his eyes shut, clenching his metal fists until the joints clicked, trying to push the cold numbers out of his head so he could just feel like himself again.</p>
-
-                            <p>He was neither man nor machine—a hybrid entity of artificial intelligence and fractured humanity, trapped in a cage of steel and glass.</p>
-
-                            <hr>
-
-                            <p>Then, one night, pain.</p>
-
-                            <p>It happened three months after the crash, long after the facility lights had dimmed for the night cycle. Shiba was lying awake on the narrow cot in his white observation room, staring up at the ceiling and slowly flexing his dark cybernetic fingers, listening to the faint mechanical whirr inside his wrists.</p>
-
-                            <p>Without any warning, a blinding, white-hot spike of pain drove straight into the center of his skull.</p>
-
-                            <p>Shiba gasped, his back arching off the mattress as his vision exploded into jagged bursts of blue static. He rolled off the cot and hit the cold floor hard on his knees, clamping both metal hands over his temples so tightly his plating dented against his own skin.</p>
-
-                            <p><em>What’s happening?!</em> he thought, his breath coming in ragged, panicked bursts.</p>
-
-                            <p>Across the corner of his vision, red error warnings flashed and vanished faster than he could read them. The temperature in his chest core spiked. And then, beneath the roaring static in his ears, came the whispers.</p>
-
-                            <p>Not one voice. Countless voices.</p>
-
-                            <p>They overlapped inside his head like a hundred radio stations tuned in at the exact same time—distorted, echoing, speaking in broken words and cold strings of numbers. He heard muffled screams, rapid calculations, fragments of memories that didn’t belong to him, and beneath all of it, something deep and hollow humming in the dark like a waking machine.</p>
-
-                            <p>Shiba bit down hard on his lower lip until he tasted copper, forcing himself not to scream so the armed guards outside wouldn’t rush in and sedate him again. Sweat soaked through his shirt as his cybernetic limbs twitched uncontrollably on the floor, his fingers gouging deep scratches into the reinforced tiles.</p>
-
-                            <p>It felt like his mind was being pried open and rewritten from the inside out.</p>
-
-                            <p>Just when he was sure his skull was going to split apart—</p>
-
-                            <p>Silence.</p>
-
-                            <p>Complete, dead silence. The whispers vanished. The red error warnings blinked out. Even the constant, icy hum of the AI in the back of his head went totally quiet, leaving behind a vast, empty stillness.</p>
-
-                            <p>Exhausted, trembling, and drained of every ounce of strength, Shiba collapsed onto his side on the cold floor and blacked out.</p>
-
-                            <p>When he woke up hours later, pale morning light from the corridor was filtering through the frosted glass panel of his door.</p>
-
-                            <p>Shiba pushed himself up slowly onto one elbow, blinking. He waited for the throbbing in his temples. Nothing. He listened for the whispers. Nothing. He looked down at his hands and flexed his fingers—smooth, steady, responsive. His breathing was calm. His mind felt clear, light, and quiet for the first time in months.</p>
-
-                            <p>Everything felt… normal.</p>
-
-                            <p>Shiba stood up, walked over to the dark glass window, and stared at the faint glowing blue lines running along the side of his neck in the reflection.</p>
-
-                            <p>Everything felt normal.</p>
-
-                            <p>But nothing would ever be normal again.</p>
-                        </div>
-
-                        <!-- Weekly Release Status Footer -->
-                        <div class="weekly-banner">
-                            <div class="weekly-tag">END OF CHAPTER 1 // WEEKLY TRANSMISSION</div>
-                            <p class="weekly-desc"><strong>Chapter 2: Awakening</strong> unlocks next week. Bookmark this hub to continue Shiba's story.</p>
-                        </div>
-
-                        <div class="chapter-footer-actions">
-                            <button type="button" class="cyber-btn ghost-btn" onclick="goHome(event)">
-                                <span>RETURN TO HUB</span>
-                            </button>
-                        </div>
-                    </section>
-
-                    <!-- ==================== NEXT WEEK: PASTE CHAPTER 2 HERE ==================== -->
-                    <!--
-                    To publish Chapter 2 next week:
-                    1. Remove class="locked-pill" and the onclick="showLockedToast(...)" from the Chapter 2 link in the top nav above.
-                    2. Copy the <section id="chapter1"> block above, change id="chapter2", update the title to CHAPTER 2: AWAKENING, and paste the expanded story inside <div class="story-content">.
-                    3. Update the Home Hub Volume 1 badge to "CH 1–2 LIVE • 3–4 SOON".
-                    -->
-
-                    <footer class="reader-signature">
-                        <div class="sig-title">SHUSHIBA: THE CYBERNETIC FUGITIVE</div>
-                        <div class="sig-author">BY SRI CHARAN // VOLUME 1</div>
-                    </footer>
-                </main>
-
-                <!-- Right Diagnostics HUD -->
-                <aside class="hud-dock right-dock" aria-label="System Diagnostics">
-                    <div class="diag-card">
-                        <div class="diag-header">
-                            <span>NEURAL SYNC</span>
-                            <span class="blink-dot"></span>
-                        </div>
-                        <div class="gauge-ring">
-                            <svg viewBox="0 0 80 80">
-                                <circle class="gauge-bg" cx="40" cy="40" r="32"/>
-                                <circle class="gauge-fill" cx="40" cy="40" r="32" data-pct="78"/>
-                            </svg>
-                            <div class="gauge-val">78%</div>
-                        </div>
-                        <button type="button" class="diag-mode-badge overdrive-toggle" onclick="toggleOverdrive()" title="Toggle Overdrive Visual Surge">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                            <span>AI OVERRIDE</span>
-                        </button>
-                        <div class="diag-metrics">
-                            <div class="metric-row"><span>UNIT</span><strong>R-043</strong></div>
-                            <div class="metric-row"><span>STABILITY</span><strong>64%</strong></div>
-                            <div class="metric-row"><span>CORE TEMP</span><strong>41.2°C</strong></div>
-                            <div class="metric-row"><span>PROGRESS</span><strong class="live-pct">0%</strong></div>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </div>
-    </div>
-
+    <script src="chapters.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
