@@ -17,7 +17,7 @@ const NOVEL_DATA = [
                 id: "chapter1",
                 number: 1,
                 title: "The Experiment",
-                readTime: "12 MIN READ",
+                readTime: "14 MIN READ",
                 unlocked: true,
                 content: `
                 <p>Voices echoed through the dimly lit lab, their whispers bouncing off cold steel walls.</p>
