@@ -18,7 +18,7 @@ const NOVEL_DATA = [
                 number: 1,
                 title: "The Experiment",
                 readTime: "12 MIN READ",
-                unlocked: true,
+                unlocked: false,
                 content: ``
             },
             {
