@@ -252,7 +252,7 @@ But nothing would ever be normal again.
                 number: 2,
                 title: "Awakening",
                 readTime: "12 MIN READ",
-                unlocked: true,
+                unlocked: false,
                 content: `
 Shiba walked through the crowded evening streets of the city, keeping his head down and blending into the sea of people.
 
